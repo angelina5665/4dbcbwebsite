@@ -18,8 +18,7 @@
 <main>
 <article>
   <h1>Malaysia 4D Results Data and Freshness Guide</h1>
-  <p class="effective"><strong>Page updated:</strong> 22 November 2026</p>
-  <p class="effective"><strong>Page updated:</strong> 3 October 2026</p>
+  <p class="effective"><strong>Page updated:</strong> 7 December 2026</p>
 
   <p>This page explains how MY4D imports and displays Malaysia 4D result information, what its automated checks can and cannot prove, why provider dates can differ, and which historical records are actually retained. Results are provided for reference only. MY4D is not a lottery operator and does not imply provider affiliation.</p>
 
@@ -33,8 +32,9 @@
 
   <h2>Current display process</h2>
   <ol>
-    <li>A scheduled script imports result information from 4d4d.co for the supported providers other than Grand Dragon.</li>
-    <li>Grand Dragon results come from the 4dmoon.com feed. Using these sources for different records is not an independent two-source comparison of each result.</li>
+    <li>A scheduled script imports nine result records from 4d4d.co.</li>
+    <li>Grand Dragon result numbers come from 4dmoon.com. The importer checks the 4dmalaya.com archive for the draw number when available.</li>
+    <li>For Nine Lotto, the importer compares 4dgm.com and lotto09.com. If the cards differ, the fallback check requires matching results from lotto09.com and two additional public sources. It compares the draw date, draw number, top three, special and consolation numbers.</li>
     <li>The importer checks that recorded draw dates and weekdays agree, selects the newest provider date and puts the recent-date list in order.</li>
     <li>Before publication, generation checks require the complete supported provider set, expected number formats and counts, matching related draw details and a seven-day maximum result age. These checks test consistency; they do not prove the imported numbers are correct.</li>
     <li>Accepted data generates crawlable homepage, provider, regional and Malay result HTML. Browser JavaScript adds interactive features. If a later JSON request fails, the last generated result remains visible.</li>
@@ -42,8 +42,8 @@
   </ol>
 
   <h2>Current upstreams and authorization</h2>
-  <p>The code requests <code>https://4d4d.co/</code> and <code>https://www.4dmoon.com/feedwest.json</code>. On 24 August 2026, the site owner confirmed that leadership had obtained permission to republish the result information. No private approver identity or credential is stored in the website repository.</p>
-  <p>These remain third-party aggregation sources. Permission to republish does not make either source an official provider feed, establish provider endorsement or guarantee future accuracy.</p>
+  <p>On 24 August 2026, the site owner confirmed that leadership had obtained permission to republish result information from <code>https://4d4d.co/</code> and <code>https://www.4dmoon.com/feedwest.json</code>. No private approver identity or credential is stored in the website repository.</p>
+  <p>The public sources are third-party aggregators. Permission to republish does not establish provider endorsement or guarantee future accuracy.</p>
   <p class="warning"><strong>Verification warning:</strong> a recent timestamp does not independently prove that a number is accurate, complete or final. Check important information directly with the relevant provider.</p>
 
   <h2>What the automated checks verify</h2>
@@ -55,7 +55,7 @@
 
   <h2>Draw schedules and result update times</h2>
   <p>Providers may publish on different dates, and a scheduled draw time is not proof that a complete source result was available at that moment. The updater starts on its configured schedule, retries while required providers remain incomplete, records the accepted snapshot time, and publishes only after the validation gates pass.</p>
-  <p>The homepage therefore shows each provider's own draw date and a separate site data-update time. MY4D does not invent or label an upstream release timestamp. For current coverage, see <a class="inline-link" href="/magnum-4d-results/">Magnum 4D</a>, <a class="inline-link" href="/sports-toto-4d-results/">Sports Toto</a>, <a class="inline-link" href="/da-ma-cai-results/">Da Ma Cai</a>, and <a class="inline-link" href="/east-malaysia-4d-results/">East Malaysia results</a>.</p>
+  <p>The homepage therefore shows each provider's own draw date and a separate site data-update time. MY4D does not invent or label an upstream release timestamp. For current coverage, see <a class="inline-link" href="/magnum-4d-results/">Magnum 4D</a>, <a class="inline-link" href="/sports-toto-4d-results/">Sports Toto</a>, <a class="inline-link" href="/da-ma-cai-results/">Da Ma Cai</a>, and <a class="inline-link" href="/east-malaysia-4d-results/">East Malaysia results</a>. The regional page groups <a class="inline-link" href="/sabah-88-4d-results/">Sabah 88</a>, <a class="inline-link" href="/sandakan-stc-4d-results/">Sandakan STC</a> and <a class="inline-link" href="/special-cash-sweep-results/">Special Cash Sweep</a>.</p>
 
   <h2>Historical and number-search coverage</h2>
   <p>The <a class="inline-link" href="/past-results/">past-results archive</a> lists only completed draws retained by this site. The <a class="inline-link" href="/prize-history/">number-history search</a> preserves leading zeroes and distinguishes ordinary prize tiers from jackpot products, but coverage differs by operator and year. An empty match does not prove a number never appeared outside the retained dataset.</p>
