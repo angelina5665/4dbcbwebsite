@@ -224,6 +224,75 @@ class DaMaCai13DBonusTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid amount"):
             scrape.enrich_damacai13d_from_moon(self.card(), moon)
 
+    def test_december_13_swapped_ranks_require_independent_confirmation(self):
+        # Draw 6172/26: 4d4d showed the 3+3D second and third numbers swapped.
+        special = "872071 814884 618702 658658 817790 128139 116704 751305 812211 308497".split()
+        consolation = "177955 822839 071340 684442 736122 897000 681197 241805 394416 907858".split()
+        ranked = ("103573", "078470", "939633")
+        zodiacs = ("HORSE", "SNAKE", "GOAT")
+        bonuses = ("RM 950,138.80", "RM 200,000.00", "RM 2,153,060.70")
+        fields = ("first", "second", "third")
+
+        def moon_board(ranks, width):
+            return {
+                "DD": "(Sun) 13-Dec-2026", "DN": "#6172/26",
+                **{"P%d" % i: value for i, value in enumerate(ranks, 1)},
+                **{"S%d" % i: value[-width:] for i, value in enumerate(special, 1)},
+                **{"C%d" % i: value[-width:] for i, value in enumerate(consolation, 1)},
+            }
+
+        moon = {
+            "D": moon_board(("3573", "8470", "9633"), 4),
+            "D6": {
+                **moon_board(ranked, 6),
+                **{"PB%d" % i: value for i, value in enumerate(zodiacs, 1)},
+                **{"JP%d" % i: value for i, value in enumerate(bonuses, 1)},
+                "JP2": "RM 200,000",
+            },
+        }
+        meta = {"drawDate": "13-12-2026", "drawDay": "Sun", "drawNo": "6172-26"}
+        four_d = {
+            **meta, **dict(zip(fields, ("3573", "8470", "9633"))),
+            "special": [value[-4:] for value in special] + ["", "----", "----", "----", ""],
+            "consolation": [value[-4:] for value in consolation],
+        }
+        swapped = ("103 573", "939 633", "078 470")
+        six_d = {
+            **meta, **dict(zip(fields, swapped)),
+            "special": [value[:3] + " " + value[3:] for value in reversed(special)] + [""],
+            "consolation": [value[:3] + " " + value[3:] for value in consolation],
+            "d3rows": [{"value": value, "zodiac": zodiac, "bonus": ""}
+                       for value, zodiac in zip(swapped, zodiacs)],
+        }
+        rank_html = (
+            '<div class="card result damacai-result">Da Ma Cai 3+3D 大馬彩'
+            '<div>Date: 13/12/2026 (Sun)</div><div>Draw No: 6172/26</div>'
+            + "".join(
+                '<div>%s Prize 獎</div><div class="col col-6 draw">%s</div>'
+                '<div class="col col-8 border-top draw smaller">%s</div>'
+                '<div class="col col-8 border-top draw smaller">%s</div>' % (label, value, zodiac, bonus)
+                for label, value, zodiac, bonus in zip(("1st", "2nd", "3rd"), ranked, zodiacs, bonuses)
+            )
+            + "<!-- END -->"
+        )
+        baseline = {"providers": {"damacai": {"drawDate": "12-12-2026"},
+                                  "damacai13d": {"drawDate": "12-12-2026"}}}
+        magnum = {"drawDate": "13-12-2026"}
+        for label, rank_board in (("missing", None), ("disagrees", lambda: rank_html.replace("078470", "078471"))):
+            with self.subTest(rank_board=label):
+                providers = {"damacai": four_d, "damacai13d": six_d, "magnum": magnum}
+                self.assertTrue(scrape.enrich_or_hold_damacai_pair({"providers": providers}, baseline, moon, rank_board))
+                self.assertEqual(baseline["providers"]["damacai"], providers["damacai"])
+                self.assertEqual(baseline["providers"]["damacai13d"], providers["damacai13d"])
+                self.assertIs(magnum, providers["magnum"])
+        providers = {"damacai": four_d, "damacai13d": six_d, "magnum": magnum}
+        self.assertFalse(scrape.enrich_or_hold_damacai_pair({"providers": providers}, baseline, moon, lambda: rank_html))
+        self.assertEqual(("3573", "8470", "9633"), tuple(providers["damacai"][field] for field in fields))
+        expected = ("103 573", "078 470", "939 633")
+        self.assertEqual(expected, tuple(providers["damacai13d"][field] for field in fields))
+        self.assertEqual(list(zip(expected, zodiacs, bonuses)),
+                         [(row["value"], row["zodiac"], row["bonus"]) for row in six_d["d3rows"]])
+
     def test_bad_secondary_feed_holds_only_the_damacai_pair(self):
         data = {"providers": {
             "damacai": {"drawDate": "04-11-2026", "first": "9999"},

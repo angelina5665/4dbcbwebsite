@@ -27,13 +27,28 @@ test('homepage still polls the live results relay', () => {
   assert.match(extractFunction(html, 'pollLiveFeed'), /render\(/);
 });
 
-test('live feed covers every result card', () => {
+test('live feed covers its configured cards', () => {
   const apply = extractFunction(html, 'applyLiveFeed');
-  for (const key of ['magnum', 'damacai', 'gd4d', 'toto', 'sandakan', 'sabah88', 'cashsweep', 'singapore']) {
-    assert.match(html, new RegExp(`"${key}"`), `FEED_MAP lost ${key}`);
+  const map = html.match(/const FEED_MAP = \[[\s\S]*?\n\];/)[0];
+  for (const key of ['magnum', 'gd4d', 'toto', 'sandakan', 'sabah88', 'cashsweep', 'singapore']) {
+    assert.match(map, new RegExp(`"${key}"`), `FEED_MAP lost ${key}`);
   }
   assert.match(apply, /providers\.totoextra/);
-  assert.match(apply, /providers\.damacai13d/);
+});
+
+test('the single-source relay cannot replace either verified Da Ma Cai card', () => {
+  const providers = {
+    damacai: { drawDate: '13-12-2026', first: '3573' },
+    damacai13d: { drawDate: '13-12-2026', d3rows: [{ value: '103 573' }] },
+  };
+  const before = structuredClone(providers);
+  const context = vm.createContext({ __data: { providers } });
+  const map = html.match(/const FEED_MAP = \[[\s\S]*?\n\];/)[0];
+  const relay = { DD: '(Sun) 13-Dec-2026', P1: '9999' };
+  vm.runInContext([map, ...['feedDate', 'dateRank', 'feedNums', 'padSpecial',
+    'normDrawNo', 'applyLiveFeed'].map(name => extractFunction(html, name))].join('\n'), context);
+  assert.equal(context.applyLiveFeed({ west: { D: relay, D6: { ...relay, P1: '999999' } } }), false);
+  assert.deepEqual(providers, before);
 });
 
 test('cards redraw when live-feed numbers change without a new results.json timestamp', () => {

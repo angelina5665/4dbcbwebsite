@@ -21,6 +21,7 @@ SOURCE = "https://4d4d.co/"
 GD_SOURCE = "https://www.4dmoon.com/feedwest.json"
 GD_DRAW_ARCHIVE = "https://4dmalaya.com/en/dragon-4d/"
 NINE_SOURCE = "https://4dgm.com/?view=home"
+DAMACAI_RANK_SOURCE = "https://4dgm.com/"
 NINE_CROSSCHECK_SOURCE = "https://lotto09.com/"
 NINE_FALLBACK_SOURCES = {
     "lotto4dlive": "https://lotto4dlive.com/",
@@ -358,60 +359,109 @@ def _normalise_amount(value):
     return "RM %s" % format(amount.quantize(Decimal("0.01")), ",.2f")
 
 
-def enrich_damacai13d_from_moon(card, raw):
-    """Fill missing 1+3D bonus amounts only after a complete source agreement.
+def _compact_prize(value):
+    return re.sub(r"\s", "", str(value or ""))
 
-    4d4d currently publishes the winning numbers and zodiac labels but no longer
-    exposes the three jackpot amounts. 4dmoon's D6 feed carries those amounts.
-    Every shared draw fact must agree before its values are accepted.
-    """
-    source = (raw or {}).get("D6")
+
+def _check_damacai_board(card, source, width):
     if not isinstance(card, dict) or not isinstance(source, dict):
-        raise ValueError("Da Ma Cai 1+3D cross-check is unavailable")
+        raise ValueError("Da Ma Cai cross-check is unavailable")
 
     date_match = re.fullmatch(r"\((\w{3})\)\s*(\d{2})-(\w{3})-(\d{4})", str(source.get("DD", "")))
     months = {"Jan": "01", "Feb": "02", "Mar": "03", "Apr": "04", "May": "05", "Jun": "06",
               "Jul": "07", "Aug": "08", "Sep": "09", "Oct": "10", "Nov": "11", "Dec": "12"}
     if not date_match or date_match.group(3) not in months:
-        raise ValueError("Da Ma Cai 1+3D cross-check has an invalid draw date")
+        raise ValueError("Da Ma Cai cross-check has an invalid draw date")
     source_date = "%s-%s-%s" % (date_match.group(2), months[date_match.group(3)], date_match.group(4))
     if source_date != card.get("drawDate") or date_match.group(1) != card.get("drawDay"):
-        raise ValueError("Da Ma Cai 1+3D cross-check disagrees on draw date")
-    if re.sub(r"\D", "", str(source.get("DN", ""))) != re.sub(r"\D", "", str(card.get("drawNo", ""))):
-        raise ValueError("Da Ma Cai 1+3D cross-check disagrees on draw number")
+        raise ValueError("Da Ma Cai cross-check disagrees on draw date")
+    draw_no = re.sub(r"\D", "", str(card.get("drawNo", "")))
+    if not draw_no or draw_no != re.sub(r"\D", "", str(source.get("DN", ""))):
+        raise ValueError("Da Ma Cai cross-check disagrees on draw number")
 
-    def compact(value):
-        return re.sub(r"\s", "", str(value or ""))
+    pattern = r"[0-9]{%d}" % width
+    ranked = [_compact_prize(source.get("P%d" % index)) for index in range(1, 4)]
+    if any(not re.fullmatch(pattern, value) for value in ranked) or len(set(ranked)) != 3:
+        raise ValueError("Da Ma Cai cross-check has incomplete ranked prizes")
 
-    for index, field in enumerate(("first", "second", "third"), 1):
-        if compact(card.get(field)) != compact(source.get("P%d" % index)):
-            raise ValueError("Da Ma Cai 1+3D cross-check disagrees on %s" % field)
+    for field, prefix in (("special", "S"), ("consolation", "C")):
+        current = [value for value in map(_compact_prize, card.get(field, []))
+                   if value and not (width == 4 and value == "----")]
+        expected = [_compact_prize(source.get("%s%d" % (prefix, index))) for index in range(1, 11)]
+        if sorted(current) != sorted(expected) or any(not re.fullmatch(pattern, value) for value in expected):
+            raise ValueError("Da Ma Cai cross-check disagrees on %s" % field)
+    return ranked
 
-    for field, prefix, count in (("special", "S", 10), ("consolation", "C", 10)):
-        current = [compact(value) for value in card.get(field, []) if compact(value)]
-        expected = [compact(source.get("%s%d" % (prefix, index))) for index in range(1, count + 1)]
-        if current != expected or any(not re.fullmatch(r"\d{6}", value) for value in expected):
-            raise ValueError("Da Ma Cai 1+3D cross-check disagrees on %s" % field)
+
+def _confirm_damacai_rank_order(card, ranked, zodiacs, bonuses, html):
+    block = re.search(r'<div class="card result damacai-result">(?:(?!<!-- END -->).)*?'
+                      r'Da Ma Cai 3\+3D(.*?)<!-- END -->', html, re.S)
+    if not block:
+        raise ValueError("Da Ma Cai 3+3D rank source has no card")
+    block = block.group(1)
+    date = re.search(r"Date:\s*(\d{2}/\d{2}/\d{4})\s*\((\w{3})\)", block)
+    draw = re.search(r"Draw No:\s*(\d+/\d+)\s*</div>", block)
+    if (not date or date.group(1).replace("/", "-") != card["drawDate"]
+            or date.group(2) != card["drawDay"] or not draw
+            or draw.group(1).replace("/", "") != re.sub(r"\D", "", card["drawNo"])):
+        raise ValueError("Da Ma Cai 3+3D rank source disagrees on draw")
+    rows = re.findall(
+        r'(1st|2nd|3rd) Prize [^<]*</div>\s*<div class="col col-6 draw">([^<]+)</div>'
+        r'.*?<div class="col col-8 border-top draw smaller">([^<]+)</div>'
+        r'.*?<div class="col col-8 border-top draw smaller">([^<]+)</div>',
+        block, re.S,
+    )
+    confirmed = [(label, _compact_prize(value), clean(zodiac).upper(), _normalise_amount(amount))
+                 for label, value, zodiac, amount in rows]
+    if confirmed != list(zip(("1st", "2nd", "3rd"), ranked, zodiacs, bonuses)):
+        raise ValueError("Da Ma Cai 3+3D rank source disagrees on ranked rows")
+
+
+def enrich_damacai13d_from_moon(card, raw, rank_board=None):
+    """Use the relay's bonus amounts after full agreement on the winning numbers."""
+    source = (raw or {}).get("D6")
+    ranked = _check_damacai_board(card, source, 6)
+    fields = ("first", "second", "third")
+    current = [_compact_prize(card.get(field)) for field in fields]
+    if sorted(current) != sorted(ranked):
+        field = next(field for field, actual, expected in zip(fields, current, ranked) if actual != expected)
+        raise ValueError("Da Ma Cai 1+3D cross-check disagrees on %s" % field)
 
     rows = card.get("d3rows")
     if not isinstance(rows, list) or len(rows) != 3:
         raise ValueError("Da Ma Cai 1+3D cross-check has incomplete rows")
-    for index, row in enumerate(rows, 1):
-        if row.get("zodiac") != source.get("PB%d" % index):
+    zodiacs = [source.get("PB%d" % index) for index in range(1, 4)]
+    for index, (row, number, zodiac) in enumerate(zip(rows, current, zodiacs), 1):
+        if not zodiac or row.get("zodiac") != zodiac:
             raise ValueError("Da Ma Cai 1+3D cross-check disagrees on zodiac %d" % index)
-        row["bonus"] = _normalise_amount(source.get("JP%d" % index))
+        if _compact_prize(row.get("value")) != number:
+            raise ValueError("Da Ma Cai 1+3D cross-check disagrees on row %d" % index)
+    bonuses = [_normalise_amount(source.get("JP%d" % index)) for index in range(1, 4)]
+    if current != ranked:
+        if rank_board is None:
+            raise ValueError("Da Ma Cai 3+3D prize order requires independent confirmation")
+        _confirm_damacai_rank_order(card, ranked, zodiacs, bonuses, rank_board())
+    for field, row, value, bonus in zip(fields, rows, ranked, bonuses):
+        card[field] = row["value"] = value[:3] + " " + value[3:]
+        row["bonus"] = bonus
     return card
 
 
-def enrich_or_hold_damacai_pair(data, baseline, raw):
+def enrich_or_hold_damacai_pair(data, baseline, raw, rank_board=None):
     """Keep one malformed 1+3D feed from blocking unrelated verified cards."""
     providers = data.get("providers", {})
     previous = (baseline or {}).get("providers", {})
     try:
-        enrich_damacai13d_from_moon(providers.get("damacai13d"), raw)
+        four_d = providers.get("damacai")
+        ranked = _check_damacai_board(four_d, (raw or {}).get("D"), 4)
+        if [_compact_prize(four_d.get(field)) for field in ("first", "second", "third")] != ranked:
+            raise ValueError("Da Ma Cai 4D cross-check disagrees on prize order")
+        enrich_damacai13d_from_moon(providers.get("damacai13d"), raw, rank_board)
         return False
-    except ValueError:
+    except (ValueError, OSError) as error:
         if previous.get("damacai") and previous.get("damacai13d"):
+            print("Da Ma Cai cross-check failed (%s) - keeping the last verified pair" % error,
+                  file=sys.stderr)
             providers["damacai"] = previous["damacai"]
             providers["damacai13d"] = previous["damacai13d"]
             return True
@@ -730,10 +780,10 @@ def main():
         print("4dmoon cross-check feed failed (%s)" % e, file=sys.stderr)
 
     try:
-        if enrich_or_hold_damacai_pair(data, baseline, moon):
-            print("Da Ma Cai 1+3D cross-check failed - keeping the last verified Da Ma Cai pair", file=sys.stderr)
-    except Exception as e:
-        print("Da Ma Cai 1+3D cross-check failed (%s) - no complete baseline pair" % e, file=sys.stderr)
+        enrich_or_hold_damacai_pair(data, baseline, moon, lambda: fetch(DAMACAI_RANK_SOURCE))
+    except (ValueError, OSError) as e:
+        print("Da Ma Cai cross-check failed (%s) - no complete baseline pair" % e, file=sys.stderr)
+        return 1
 
     try:
         gd = fetch_grand_dragon(moon) if moon is not None else None
