@@ -80,3 +80,22 @@ test("Malay cards retain each provider's own draw number and history links", asy
     assert.ok(page.includes('href="/prize-history/#coverage"'));
   }
 });
+
+test("archive descriptions agree with recorded boards and regional links are crawlable", async () => {
+  const read = file => fs.readFile(path.join(repo, file), "utf8");
+  const history = await read("past-results/index.html");
+  const method = await read("methodology.html");
+  for (const file of ["index.html", "ms/index.html", "past-results/index.html"]) {
+    assert.match(await read(file), /<a href="\/west-malaysia-4d-results\/">/);
+  }
+  for (const date of ["2026-08-23", "2026-08-24", "2026-09-05", "2026-09-06"]) {
+    const path = "/results/" + date + "/";
+    const entry = history.split('href="' + path + '"')[1].split("</li>")[0];
+    const page = await read("results/" + date + "/index.html");
+    const headings = [...page.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(m => m[1].replace(/<[^>]+>/g, "")).join(" ");
+    for (const name of ["Magnum", "Sports Toto", "Da Ma Cai", "Singapore Pools", "Sabah 88", "Sandakan", "Special Cash Sweep", "Grand Dragon"]) {
+      assert.equal(entry.includes(name), headings.includes(name), date + " " + name);
+    }
+    if (date.startsWith("2026-08")) assert.ok(method.includes('href="' + path + '"'));
+  }
+});

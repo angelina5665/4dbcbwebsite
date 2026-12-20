@@ -503,28 +503,37 @@ def archive_lastmods(
     return validated
 
 
+ARCHIVE_COVERAGE = {
+    "2026-08-23": "Magnum, Sports Toto, Da Ma Cai, Singapore Pools, Sabah 88, Sandakan STC, Special Cash Sweep and Grand Dragon",
+    "2026-08-24": "Grand Dragon 4D only",
+    "2026-09-05": "Magnum, Sports Toto, Da Ma Cai, Singapore Pools, Sabah 88, Sandakan STC and Special Cash Sweep",
+    "2026-09-06": "Magnum, Sports Toto, Da Ma Cai, Singapore Pools, Sabah 88, Sandakan STC and Special Cash Sweep",
+}
+
+
 def past_results_page(dates: list[str]) -> str:
     links = "".join(
-        f'<li><a href="/results/{date}/">Malaysia 4D results for {datetime.strptime(date, "%Y-%m-%d").strftime("%d %B %Y")}</a></li>'
+        f'<li><a href="/results/{date}/">{datetime.strptime(date, "%Y-%m-%d").strftime("%d %B %Y")}</a>'
+        f' — {esc(ARCHIVE_COVERAGE.get(date, "View recorded providers"))}</li>'
         for date in dates
     )
     body = (
         '<section class="content-card"><h2>Available completed draw archives</h2>'
         f'<ul class="archive-list">{links}</ul>'
-        '<p>These four pages show complete boards for selected dates. To look up a four-digit number across more dates, use the <a href="/prize-history/">4D number history search</a>. Check <a href="/prize-history/#coverage">coverage by year</a> first, especially for older Sports Toto consolation numbers.</p>'
+        '<p>Looking for a specific number? Use the <a href="/prize-history/">4D number history search</a> to check more dates. Review <a href="/prize-history/#coverage">coverage by year</a> first, especially for older Sports Toto consolation numbers.</p>'
         '<h2>What a dated archive contains</h2>'
         '<p>Each archive URL represents one completed draw date and includes only provider records carrying that same date. Providers can follow different schedules, so an older provider record is not relabelled to make a date page look more complete.</p>'
         '<p>The page preserves the provider name, its draw date, available draw number and the result categories stored in the verified result record. The date in the URL describes the draw; the separate update timestamp records when the retained website file changed.</p>'
         '<h2>How to use the history carefully</h2>'
         '<ol><li>Open the required completed date.</li><li>Find the named provider and confirm its draw number.</li><li>Keep each number with its top, special or consolation label.</li><li>Verify important historical information with the relevant provider.</li></ol>'
-        '<p>An older correction requires retained source evidence and a dated manual rebuild of the same archive URL. The site does not create empty future dates, spelling variants or mass provider-and-date doorway combinations.</p>'
+        '<p>For more recent results, compare <a href="/west-malaysia-4d-results/">Magnum, Sports Toto and Da Ma Cai</a> or <a href="/east-malaysia-4d-results/">Sabah and Sarawak results</a>.</p>'
         '<p><a href="/methodology.html">Read the source, retention and correction methodology.</a></p></section>'
     )
     return page_document(
-        title="Malaysia 4D Past Results and History | 4DVIP88",
-        description="Browse retained Malaysia 4D past results by genuine completed draw date, with provider details and source guidance.",
+        title="Malaysia 4D Past Results by Date and Provider | MY4D",
+        description="Find August and September 2026 4D draw results by date and provider. Check which boards are available or search earlier draws by four-digit number.",
         path="/past-results/", h1="Malaysia 4D Past Results",
-        lead="Browse completed result archives retained by this website.",
+        lead="Choose a draw date below. Each entry lists the providers recorded for that date.",
         body=body, current="history",
     )
 
@@ -621,7 +630,7 @@ def malay_page(results: dict[str, Any]) -> str:
   <h2>Keputusan 4D mengikut penyedia</h2>
   <p>Jika anda mencari keputusan 4D hari ini, semak tarikh cabutan yang dipaparkan terlebih dahulu. Halaman ini memaparkan keputusan yang tersedia di 4DVIP88, bukan keputusan masa nyata atau jaminan bahawa setiap penyedia mempunyai cabutan pada hari yang sama.</p>
   <p>Untuk cabutan di Sabah, pilih <a href="/sabah-88-4d-results/">Sabah 88</a> atau <a href="/sandakan-stc-4d-results/">Sandakan STC</a> mengikut nama pada tiket. Untuk Sarawak, semak <a href="/special-cash-sweep-results/">Special Cash Sweep</a>.</p>
-  <p>Terus ke <a href="/magnum-4d-results/">keputusan Magnum 4D</a>, <a href="/sports-toto-4d-results/">keputusan Sports Toto</a>, <a href="/da-ma-cai-results/">keputusan Da Ma Cai</a> atau <a href="/east-malaysia-4d-results/">keputusan Malaysia Timur</a>.</p>
+  <p>Bandingkan <a href="/west-malaysia-4d-results/">keputusan 4D Semenanjung Malaysia</a> atau pilih satu penyedia sahaja: <a href="/magnum-4d-results/">Magnum 4D</a>, <a href="/sports-toto-4d-results/">Sports Toto</a> atau <a href="/da-ma-cai-results/">Da Ma Cai</a>. Untuk Sabah dan Sarawak, lihat <a href="/east-malaysia-4d-results/">keputusan Malaysia Timur</a>.</p>
   <div class="status-box"><p><strong>Tarikh keputusan terkini yang dipaparkan:</strong> {esc(draw_date)}</p><p><strong>Masa kemas kini data:</strong> {esc(updated)}</p></div>
   <div class="results-grid">{cards}</div>
   <h2>Cara membaca keputusan</h2>
