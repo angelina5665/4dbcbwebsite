@@ -64,17 +64,17 @@ test("checked-in prerender is synchronized and exposes the result facts", async 
   const websiteSchema = JSON.parse(websiteSchemaMatch[1]);
   const latestProvider = Object.values(results.providers)
     .reduce((latest, provider) => drawTime(provider.drawDate) > drawTime(latest.drawDate) ? provider : latest);
-  assert.match(html, /<title>4D Result Today Malaysia \| 4DVIP88<\/title>/);
-  assert.match(html, /<meta name="description" content="[^"]*4DVIP88[^"]*">/);
-  assert.match(html, /<meta property="og:site_name" content="4DVIP88">/);
+  assert.match(html, /<title>4D Result Today Malaysia \| MY4D<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]*MY4D[^"]*">/);
+  assert.match(html, /<meta property="og:site_name" content="MY4D">/);
   assert.match(html, /<link rel="canonical" href="https:\/\/my4d\.co\/">/);
   assert.doesNotMatch(html, /<link rel="canonical" href="https?:\/\/(?:www\.)?4dvip88\.com\//);
   assert.match(html, /<link rel="alternate" hreflang="en-MY" href="https:\/\/my4d\.co\/">/);
   assert.match(html, /<link rel="alternate" hreflang="ms-MY" href="https:\/\/my4d\.co\/ms\/">/);
   assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/my4d\.co\/">/);
   assert.equal((html.match(/<link rel="alternate" hreflang=/g) || []).length, 3);
-  assert.equal(websiteSchema.name, "4DVIP88");
-  assert.deepEqual(websiteSchema.alternateName, ["MY4D", "4D VIP", "4D VIP 88"]);
+  assert.equal(websiteSchema.name, "MY4D");
+  assert.deepEqual(websiteSchema.alternateName, ["4DVIP88", "4D VIP", "4D VIP 88"]);
   assert.equal(websiteSchema.url, "https://my4d.co/");
   assert.match(html, /href="\/assets\/theme\.css\?v=20261003r1"/);
   assert.match(html, /src="\/assets\/theme\.js\?v=20261003r1"/);

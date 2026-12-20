@@ -8,7 +8,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 test("homepage targets current Malaysia result intent with useful internal links", async () => {
   const html = await fs.readFile(path.join(repo, "index.html"), "utf8");
-  assert.match(html, /<title>4D Result Today Malaysia \| 4DVIP88<\/title>/);
+  assert.match(html, /<title>4D Result Today Malaysia \| MY4D<\/title>/);
   assert.match(html, /<h1><a href="\/">4D RESULT TODAY MALAYSIA<\/a><\/h1>/);
   assert.match(html, /MY4D at my4d\.co/);
   for (const href of [
@@ -25,7 +25,7 @@ test("homepage targets current Malaysia result intent with useful internal links
 
 test("Malay result page targets hari ini with provider links", async () => {
   const html = await fs.readFile(path.join(repo, "ms", "index.html"), "utf8");
-  assert.match(html, /<title>Keputusan 4D Hari Ini Malaysia \| 4DVIP88<\/title>/);
+  assert.match(html, /<title>Keputusan 4D Hari Ini Malaysia \| MY4D<\/title>/);
   assert.match(html, /<h1>Keputusan 4D Hari Ini Malaysia<\/h1>/);
   for (const href of ["/magnum-4d-results/", "/sports-toto-4d-results/", "/da-ma-cai-results/", "/east-malaysia-4d-results/"]) {
     assert.match(html, new RegExp(`href="${href}"`));
@@ -47,6 +47,20 @@ test("generated footers reinforce important discovered pages", async () => {
     const html = await fs.readFile(path.join(repo, relative), "utf8");
     for (const href of ["/past-results/", "/4d-prize-guide/", "/dictionary.html", "/play-guide/"]) {
       assert.match(html, new RegExp(`href="${href}"`), `${relative} lacks ${href}`);
+    }
+  }
+});
+
+test("regional and Malay pages are reachable without JavaScript", async () => {
+  for (const file of ["index.html", "ms/index.html"]) {
+    const html = (await fs.readFile(path.join(repo, file), "utf8")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    const targets = ["sabah-88-4d-results", "sandakan-stc-4d-results", "special-cash-sweep-results"];
+    if (file === "index.html") targets.push("ms");
+    for (const slug of targets) {
+      assert.ok(html.includes('<a href="/' + slug + '/"'), file + " missing " + slug);
+      const page = await fs.readFile(path.join(repo, slug, "index.html"), "utf8");
+      assert.ok(page.includes('rel="canonical" href="https://my4d.co/' + slug + '/"'));
+      assert.match(page, /<title>[^<]+ \| MY4D<\/title>/);
     }
   }
 });

@@ -26,8 +26,8 @@ ARCHIVE_METADATA_SCHEMA_VERSION = 1
 PROVIDER_PAGES = (
     {
         "slug": "magnum-4d-results",
-        "title": "Magnum 4D Results in Malaysia | 4DVIP88",
-        "description": "Check the latest completed Magnum 4D result available to 4DVIP88, including draw date, draw number and prize numbers.",
+        "title": "Magnum 4D Results in Malaysia | MY4D",
+        "description": "Check the latest completed Magnum 4D result on MY4D, including draw date, draw number and prize numbers.",
         "h1": "Magnum 4D Results",
         "lead": "View the latest completed Magnum 4D draw available to this independent reference site, with its draw date and update time.",
         "keys": ("magnum",),
@@ -40,10 +40,10 @@ PROVIDER_PAGES = (
     },
     {
         "slug": "sports-toto-4d-results",
-        "title": "Sports Toto 4D Results in Malaysia | 4DVIP88",
-        "description": "Check the latest completed Sports Toto 4D, 5D, 6D and lotto results available to 4DVIP88, with draw and update dates.",
+        "title": "Sports Toto 4D, 5D and 6D Results | MY4D",
+        "description": "Check the latest completed Sports Toto 4D, 5D, 6D and lotto results on MY4D, with draw and update dates.",
         "h1": "Sports Toto 4D Results",
-        "lead": "Check the latest completed Sports Toto result data available for 4D, 5D, 6D and lotto draws.",
+        "lead": "For Toto 4D, check the first card for the top three, special and consolation numbers. For 5D, 6D or lotto, use the second card and match the game name.",
         "keys": ("toto", "totoextra"),
         "context": "Sports Toto (SportsToto) results use separate cards for 4D and the other games listed here. Check the game label before reading a number.",
         "coverage": "The 4D card shows the top-three, special and consolation groups. A separate card preserves the 5D, 6D and lotto fields from the same Sports Toto draw so that unlike result formats are not merged into one table.",
@@ -54,10 +54,10 @@ PROVIDER_PAGES = (
     },
     {
         "slug": "da-ma-cai-results",
-        "title": "Da Ma Cai Results in Malaysia | 4DVIP88",
-        "description": "Check the latest completed Da Ma Cai 4D and 1+3D results available to 4DVIP88, with draw date and update information.",
+        "title": "Da Ma Cai 4D and 1+3D Results | MY4D",
+        "description": "Check the latest completed Da Ma Cai 4D and 1+3D results on MY4D, with draw date and update information.",
         "h1": "Da Ma Cai 4D Results",
-        "lead": "View the latest completed Da Ma Cai 4D and 1+3D result data available to this reference site.",
+        "lead": "Match the draw number on both cards. For 4D, compare all four digits, including leading zeros. For 1+3D, read the full six-digit entry in its displayed groups.",
         "keys": ("damacai", "damacai13d"),
         "context": "Da Ma Cai (Damacai) results appear in two labelled cards. Use each card's heading and prize group when checking the displayed numbers.",
         "coverage": "The page keeps the Da Ma Cai 4D card and the 1+3D card separate. Each card retains its own labels while sharing the provider draw date and draw number, avoiding a misleading combination of four-digit and six-digit fields.",
@@ -68,8 +68,8 @@ PROVIDER_PAGES = (
     },
     {
         "slug": "sabah-88-4d-results",
-        "title": "Sabah 88 4D Results | 4DVIP88",
-        "description": "Check the latest completed Sabah 88 4D result available to 4DVIP88, including draw date and prize numbers.",
+        "title": "Sabah 88 4D Results | MY4D",
+        "description": "Check the latest completed Sabah 88 4D result on MY4D, including draw date and prize numbers.",
         "h1": "Sabah 88 4D Results",
         "lead": "View the latest completed Sabah 88 4D result available to this independent reference site.",
         "keys": ("sabah88",),
@@ -82,8 +82,8 @@ PROVIDER_PAGES = (
     },
     {
         "slug": "special-cash-sweep-results",
-        "title": "Special Cash Sweep Results | 4DVIP88",
-        "description": "Check the latest completed Special Cash Sweep 4D result available to 4DVIP88 for Sarawak result reference.",
+        "title": "Special Cash Sweep Results | MY4D",
+        "description": "Check the latest completed Special Cash Sweep 4D result on MY4D for Sarawak result reference.",
         "h1": "Special Cash Sweep 4D Results",
         "lead": "View the latest completed Special Cash Sweep result available for Sarawak result reference.",
         "keys": ("cashsweep",),
@@ -96,8 +96,8 @@ PROVIDER_PAGES = (
     },
     {
         "slug": "sandakan-stc-4d-results",
-        "title": "Sandakan STC 4D Results | 4DVIP88",
-        "description": "Check the latest completed Sandakan Turf Club or STC 4D result available to 4DVIP88, with draw date and numbers.",
+        "title": "Sandakan STC 4D Results | MY4D",
+        "description": "Check the latest completed Sandakan Turf Club or STC 4D result on MY4D, with draw date and numbers.",
         "h1": "Sandakan STC 4D Results",
         "lead": "View the latest completed Sandakan Turf Club (STC) 4D result available to this reference site.",
         "keys": ("sandakan",),
@@ -113,7 +113,7 @@ PROVIDER_PAGES = (
 REGION_PAGES = (
     {
         "slug": "west-malaysia-4d-results",
-        "title": "West Malaysia 4D Results | 4DVIP88",
+        "title": "West Malaysia 4D Results | MY4D",
         "description": "Compare the latest completed Magnum, Sports Toto and Da Ma Cai 4D results for West Malaysia in one reference page.",
         "h1": "West Malaysia 4D Results",
         "lead": "Compare the latest completed result data available for Magnum 4D, Sports Toto and Da Ma Cai.",
@@ -125,12 +125,12 @@ REGION_PAGES = (
     },
     {
         "slug": "east-malaysia-4d-results",
-        "title": "East Malaysia 4D Results | 4DVIP88",
+        "title": "East Malaysia 4D Results: Sabah and Sarawak | MY4D",
         "description": "Compare the latest completed Sabah 88, Sandakan STC and Special Cash Sweep results for Sabah and Sarawak.",
         "h1": "East Malaysia 4D Results",
-        "lead": "Compare the latest completed result data available for Sabah 88, Sandakan STC and Special Cash Sweep.",
+        "lead": "For Sabah, match the name on the ticket to Sabah 88 or Sandakan STC. For Sarawak, use Special Cash Sweep. Check each draw date separately.",
         "keys": ("sabah88", "sandakan", "cashsweep"),
-        "scope": "This page groups regional result references for Sabah 88, Sandakan Turf Club and Special Cash Sweep. The grouping is navigational: it does not claim that the providers share a draw, schedule, territory rule or result number.",
+        "scope": "This page groups regional result references for Sabah 88, Sandakan Turf Club and Special Cash Sweep. A draw number only identifies a draw within its own provider. If two cards have the same date, keep their numbers separate.",
         "reading": "Read each card independently and keep its provider draw number with the number being checked. Sabah 88 also carries a separately labelled 3D result, while the other cards on this page present their own 4D categories.",
         "verification": "These regional providers currently come from one automated aggregation feed. The import timestamp is not an independent confirmation, so users should verify important numbers and draw dates with the relevant provider.",
         "links": (("Sabah 88 details", "/sabah-88-4d-results/"), ("Sandakan STC details", "/sandakan-stc-4d-results/"), ("Special Cash Sweep details", "/special-cash-sweep-results/")),
@@ -351,6 +351,7 @@ def provider_page(results: dict[str, Any], config: dict[str, Any]) -> str:
         f'<p>{esc(config["reading"])}</p>'
         f'<p>{esc(config["verification"])}</p>'
         '<p>The imported update time records when the data file changed. It does not by itself establish official status, finality or endorsement.</p>'
+        '<p>Checking an earlier draw? See the <a href="/past-results/">available draw dates</a>. For a four-digit number, use <a href="/prize-history/">4D number history</a> and check the provider and date of each match.</p>'
         f'<p><a href="{esc(config["related_href"])}">{esc(config["related_label"])}</a></p>'
         '<p><a href="/methodology.html">Read the source, freshness and correction methodology.</a></p></section>'
     )
@@ -618,7 +619,7 @@ def malay_page(results: dict[str, Any]) -> str:
 <section class="content-card">
   <h2>Keputusan 4D mengikut penyedia</h2>
   <p>Jika anda mencari keputusan 4D hari ini, semak tarikh cabutan yang dipaparkan terlebih dahulu. Halaman ini memaparkan keputusan yang tersedia di 4DVIP88, bukan keputusan masa nyata atau jaminan bahawa setiap penyedia mempunyai cabutan pada hari yang sama.</p>
-  <p>Keputusan Sports Toto, Magnum 4D, Da Ma Cai, Grand Dragon, Sabah 88, Sandakan STC dan Special Cash Sweep dipaparkan mengikut penyedia dan tarikh cabutan masing-masing.</p>
+  <p>Untuk cabutan di Sabah, pilih <a href="/sabah-88-4d-results/">Sabah 88</a> atau <a href="/sandakan-stc-4d-results/">Sandakan STC</a> mengikut nama pada tiket. Untuk Sarawak, semak <a href="/special-cash-sweep-results/">Special Cash Sweep</a>.</p>
   <p>Terus ke <a href="/magnum-4d-results/">keputusan Magnum 4D</a>, <a href="/sports-toto-4d-results/">keputusan Sports Toto</a>, <a href="/da-ma-cai-results/">keputusan Da Ma Cai</a> atau <a href="/east-malaysia-4d-results/">keputusan Malaysia Timur</a>.</p>
   <div class="status-box"><p><strong>Tarikh keputusan terkini yang dipaparkan:</strong> {esc(draw_date)}</p><p><strong>Masa kemas kini data:</strong> {esc(updated)}</p></div>
   <div class="results-grid">{cards}</div>
@@ -632,7 +633,7 @@ def malay_page(results: dict[str, Any]) -> str:
   <p class="language-switch"><a href="/" hreflang="en-MY">Lihat halaman ini dalam bahasa Inggeris</a></p>
 </section>"""
     return page_document(
-        title="Keputusan 4D Hari Ini Malaysia | 4DVIP88",
+        title="Keputusan 4D Hari Ini Malaysia | MY4D",
         description="Semak keputusan 4D hari ini Malaysia untuk Sports Toto, Magnum 4D, Da Ma Cai dan penyedia lain, bersama tarikh cabutan dan masa kemas kini.",
         path="/ms/", h1="Keputusan 4D Hari Ini Malaysia",
         lead="Semak keputusan 4D hari ini bagi penyedia utama di Malaysia, bersama tarikh cabutan dan masa kemas kini.",
@@ -701,7 +702,7 @@ def build(
         ("/privacy.html", "2026-09-17"),
         ("/disclaimer.html", "2026-08-24"),
         ("/about.html", "2026-11-22"),
-        ("/methodology.html", "2026-11-22"),
+        ("/methodology.html", "2026-12-21"),
         ("/affiliate-disclosure.html", "2026-08-24"),
         ("/dictionary.html", "2026-09-17"),
         ("/prize-history/", "2026-09-17"),
