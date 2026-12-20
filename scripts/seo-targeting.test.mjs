@@ -64,3 +64,19 @@ test("regional and Malay pages are reachable without JavaScript", async () => {
     }
   }
 });
+
+test("Malay cards retain each provider's own draw number and history links", async () => {
+  const { providers } = JSON.parse(await fs.readFile(path.join(repo, "results.json"), "utf8"));
+  const html = await fs.readFile(path.join(repo, "ms/index.html"), "utf8");
+  const cards = [...html.matchAll(/<article class="result-card">([\s\S]*?)<\/article>/g)];
+  const keys = ["toto", "magnum", "damacai", "gd4d", "sabah88", "sandakan", "cashsweep"];
+  assert.equal(cards.length, keys.length);
+  keys.forEach((key, i) => {
+    const number = providers[key].drawNo;
+    if (number) assert.ok(cards[i][1].includes("Nombor cabutan: " + number + "</p>"), key);
+    else assert.doesNotMatch(cards[i][1], /Nombor cabutan:/);
+  });
+  for (const page of [html, await fs.readFile(path.join(repo, "index.html"), "utf8")]) {
+    assert.ok(page.includes('href="/prize-history/#coverage"'));
+  }
+});

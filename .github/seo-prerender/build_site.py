@@ -571,6 +571,7 @@ def prize_guide_page() -> str:
 def malay_card(key: str, provider: dict[str, Any]) -> str:
     name = pre.DISPLAY_NAMES.get(key, provider.get("name", key))
     draw_date = malay_draw_date(provider.get("drawDate"), provider.get("drawDay"))
+    draw_no = f' · Nombor cabutan: {esc(provider["drawNo"])}' if provider.get("drawNo") else ""
     provider_link = pre.PROVIDER_LINKS.get(key)
     heading = esc(name) if not provider_link else f'<a href="{esc(provider_link)}">{esc(name)}</a>'
     special = "".join(f"<li>{esc(value)}</li>" for value in pre.meaningful_numbers(provider.get("special")))
@@ -583,7 +584,7 @@ def malay_card(key: str, provider: dict[str, Any]) -> str:
   <tbody><tr><td>{esc(values.get("first"))}</td><td>{esc(values.get("second"))}</td><td>{esc(values.get("third"))}</td></tr></tbody></table>"""
     return f"""<article class="result-card">
   <div class="provider-heading"><h3 class="provider-title">{heading}</h3></div>
-  <p class="result-meta">Tarikh cabutan: {esc(draw_date)}</p>
+  <p class="result-meta">Tarikh cabutan: {esc(draw_date)}{draw_no}</p>
   <table class="top-prizes"><caption class="sr-only">Hadiah utama untuk {esc(name)}</caption><thead><tr><th scope="col">Hadiah pertama</th><th scope="col">Hadiah kedua</th><th scope="col">Hadiah ketiga</th></tr></thead>
   <tbody><tr><td>{esc(provider.get("first"))}</td><td>{esc(provider.get("second"))}</td><td>{esc(provider.get("third"))}</td></tr></tbody></table>
   <div class="number-group"><strong>Hadiah khas</strong><ul class="number-list">{special}</ul></div>
@@ -624,9 +625,14 @@ def malay_page(results: dict[str, Any]) -> str:
   <div class="status-box"><p><strong>Tarikh keputusan terkini yang dipaparkan:</strong> {esc(draw_date)}</p><p><strong>Masa kemas kini data:</strong> {esc(updated)}</p></div>
   <div class="results-grid">{cards}</div>
   <h2>Cara membaca keputusan</h2>
-  <p>Pastikan nama penyedia dan tarikh cabutan sepadan sebelum membandingkan nombor. Hadiah pertama, kedua, ketiga, khas dan saguhati ialah kategori yang berbeza. Sifar di hadapan nombor perlu dikekalkan.</p>
-  <h2>Tarikh dan masa kemas kini</h2>
-  <p>Halaman ini memaparkan tarikh cabutan dan masa data dikemas kini. Rujuk kedua-dua maklumat tersebut untuk menilai sama ada keputusan yang dipaparkan masih terkini.</p>
+  <p>Padankan nama penyedia, tarikh dan nombor cabutan pada tiket dengan kad di atas. Semak keempat-empat digit mengikut urutan asal, termasuk sifar di hadapan. Kemudian semak kategori hadiah pertama, kedua, ketiga, khas dan saguhati.</p>
+  <h2>Bagaimana jika tarikh cabutan berbeza?</h2>
+  <p>Jika kad masih menunjukkan tarikh semalam, keputusan itu hanya untuk cabutan semalam. Walaupun masa kemas kini laman sudah berubah, semak tarikh pada kad penyedia sebelum membandingkan nombor.</p>
+  <h2>Cara semak keputusan 4D yang lepas</h2>
+  <p>Jika anda tahu tarikh cabutan, lihat <a href="/past-results/">senarai tarikh dalam arkib</a>. Jika anda hanya tahu nombor, buka <a href="/prize-history/">carian sejarah nombor 4D</a>, masukkan empat digit dan pilih penyedia.</p>
+  <p>Tiada padanan? Semak <a href="/prize-history/#coverage">liputan arkib mengikut tahun</a>. Sebahagian rekod lama Sports Toto tidak menyenaraikan hadiah saguhati. Bagi Sabah 88, Sandakan STC dan Special Cash Sweep, carian sejarah hanya meliputi 5 dan 6 September 2026.</p>
+  <h2>Apakah perbezaan antara hadiah khas dan saguhati?</h2>
+  <p>Hadiah khas dilabel sebagai “Special” dalam bahasa Inggeris dan hadiah saguhati sebagai “Consolation”. Jika nombor anda tiada dalam tiga hadiah utama, semak kedua-dua senarai pada kad yang sama.</p>
   <h2>Sumber dan pengesahan</h2>
   <p>4DVIP88 ialah laman maklumat bebas dan tidak mewakili penyedia keputusan yang dinamakan pada halaman ini. Keputusan bagi beberapa penyedia utama disemak silang menggunakan dua suapan data agregat, manakala keputusan bagi penyedia lain diperoleh daripada satu suapan automatik. Untuk pengesahan, bandingkan nombor dan tarikh cabutan dengan keputusan yang diterbitkan oleh penyedia berkaitan.</p>
   <p><a href="/methodology.html">Baca kaedah sumber, kesegaran data dan pembetulan.</a></p>
@@ -634,7 +640,7 @@ def malay_page(results: dict[str, Any]) -> str:
 </section>"""
     return page_document(
         title="Keputusan 4D Hari Ini Malaysia | MY4D",
-        description="Semak keputusan 4D hari ini Malaysia untuk Sports Toto, Magnum 4D, Da Ma Cai dan penyedia lain, bersama tarikh cabutan dan masa kemas kini.",
+        description="Semak keputusan 4D hari ini di Malaysia untuk Magnum, Sports Toto dan Da Ma Cai. Padankan nombor cabutan, tarikh, hadiah utama, khas dan saguhati.",
         path="/ms/", h1="Keputusan 4D Hari Ini Malaysia",
         lead="Semak keputusan 4D hari ini bagi penyedia utama di Malaysia, bersama tarikh cabutan dan masa kemas kini.",
         body=body, current="ms", language="ms-MY", hreflang=True,
