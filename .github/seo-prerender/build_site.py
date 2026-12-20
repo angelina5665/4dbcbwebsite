@@ -511,7 +511,7 @@ def past_results_page(dates: list[str]) -> str:
     body = (
         '<section class="content-card"><h2>Available completed draw archives</h2>'
         f'<ul class="archive-list">{links}</ul>'
-        '<p>The archive includes only completed result records retained by this website; 4DVIP88 does not invent earlier records from dates alone.</p>'
+        '<p>These four pages show complete boards for selected dates. To look up a four-digit number across more dates, use the <a href="/prize-history/">4D number history search</a>. Check <a href="/prize-history/#coverage">coverage by year</a> first, especially for older Sports Toto consolation numbers.</p>'
         '<h2>What a dated archive contains</h2>'
         '<p>Each archive URL represents one completed draw date and includes only provider records carrying that same date. Providers can follow different schedules, so an older provider record is not relabelled to make a date page look more complete.</p>'
         '<p>The page preserves the provider name, its draw date, available draw number and the result categories stored in the verified result record. The date in the URL describes the draw; the separate update timestamp records when the retained website file changed.</p>'
@@ -705,7 +705,7 @@ def build(
         ("/methodology.html", "2026-12-21"),
         ("/affiliate-disclosure.html", "2026-08-24"),
         ("/dictionary.html", "2026-09-17"),
-        ("/prize-history/", "2026-09-17"),
+        ("/prize-history/", "2026-12-21"),
     ]
     generated_paths = [(f'/{config["slug"]}/', content_modified_iso) for config in PROVIDER_PAGES + REGION_PAGES]
     generated_paths.extend([("/past-results/", content_modified_iso), ("/4d-prize-guide/", "2026-08-24"), ("/ms/", content_modified_iso)])
