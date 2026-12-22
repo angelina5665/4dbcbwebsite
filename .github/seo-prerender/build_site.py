@@ -26,43 +26,46 @@ ARCHIVE_METADATA_SCHEMA_VERSION = 1
 PROVIDER_PAGES = (
     {
         "slug": "magnum-4d-results",
+        "question": "How do I check a Magnum 4D number with a leading zero?",
         "title": "Magnum 4D Results in Malaysia | MY4D",
         "description": "Check the latest completed Magnum 4D result on MY4D, including draw date, draw number and prize numbers.",
         "h1": "Magnum 4D Results",
         "lead": "View the latest completed Magnum 4D draw available to this independent reference site, with its draw date and update time.",
         "keys": ("magnum",),
-        "context": "Check the Magnum 4D (Magnum4D) numbers for the displayed draw. Read each prize heading with its number, then match the draw date and draw number.",
-        "coverage": "The card keeps the first, second and third prize numbers with the special and consolation groups for one Magnum draw. The provider draw number and draw date are shown separately from the time when 4DVIP88 last updated its copy.",
-        "reading": "Match the draw date and draw number before comparing a number. Leading zeroes are significant, and a number listed under special or consolation is not the same category as a top-three result.",
-        "verification": "Before relying on a Magnum result, compare the draw date, draw number and prize category with the provider's published result. 4DVIP88 is an independent reference site, not an official Magnum source.",
+        "context": "Keep all four digits in the order printed. On 6 September 2026, Magnum draw 419-26 listed 0063 as first prize. Entering 63 drops two digits, while 0630 is a different number.",
+        "coverage": "The same draw listed 0448 under Special and 0838 under Consolation. The zero counts in all three groups. Read the heading above the match to identify its category.",
+        "reading": "Searching by number? Enter 0063 in the history search and select Magnum. Compare the date and draw number of each match with your ticket.",
+        "verification": "For confirmation, check the entry against the published Magnum result for that draw.",
         "related_href": "/west-malaysia-4d-results/",
         "related_label": "Compare the current West Malaysia provider results",
     },
     {
         "slug": "sports-toto-4d-results",
+        "question": "Which card shows the Toto 4D result?",
         "title": "Sports Toto 4D, 5D and 6D Results | MY4D",
         "description": "Check the latest completed Sports Toto 4D, 5D, 6D and lotto results on MY4D, with draw and update dates.",
         "h1": "Sports Toto 4D Results",
         "lead": "For Toto 4D, check the first card for the top three, special and consolation numbers. For 5D, 6D or lotto, use the second card and match the game name.",
         "keys": ("toto", "totoextra"),
-        "context": "Sports Toto (SportsToto) results use separate cards for 4D and the other games listed here. Check the game label before reading a number.",
-        "coverage": "The 4D card shows the top-three, special and consolation groups. A separate card preserves the 5D, 6D and lotto fields from the same Sports Toto draw so that unlike result formats are not merged into one table.",
-        "reading": "Check the product label as well as the draw number. A 4D number, a masked 6D combination and a lotto ball set describe different result formats and should not be compared as if they were interchangeable.",
-        "verification": "To verify a Sports Toto result, match the game name, draw date, draw number and numbers with the provider's published result. Check prize and claim information directly with the provider.",
+        "context": "Use the Sports Toto 4D card for first, second, third, Special and Consolation. The second card lists other games from the same provider. A four-digit entry can appear there too.",
+        "coverage": "For example, in draw 6182-26 on 6 September 2026, 9616 was first prize in Toto 4D. The entry 4424 appeared in the 5D list. Its length alone does not identify the game.",
+        "reading": "In that 4D draw, 0122 appeared under Special and 0656 under Consolation. Search with the initial zero and check both lists if the number is missing from the top three.",
+        "verification": "Check the game and draw number against the published Sports Toto result. For older draws, some history records omit Consolation.",
         "related_href": "/west-malaysia-4d-results/",
         "related_label": "Compare the current West Malaysia provider results",
     },
     {
         "slug": "da-ma-cai-results",
+        "question": "How do Da Ma Cai 4D and 1+3D results differ?",
         "title": "Da Ma Cai 4D and 1+3D Results | MY4D",
         "description": "Check the latest completed Da Ma Cai 4D and 1+3D results on MY4D, with draw date and update information.",
         "h1": "Da Ma Cai 4D Results",
         "lead": "Match the draw number on both cards. For 4D, compare all four digits, including leading zeros. For 1+3D, read the full six-digit entry in its displayed groups.",
         "keys": ("damacai", "damacai13d"),
-        "context": "Da Ma Cai (Damacai) results appear in two labelled cards. Use each card's heading and prize group when checking the displayed numbers.",
-        "coverage": "The page keeps the Da Ma Cai 4D card and the 1+3D card separate. Each card retains its own labels while sharing the provider draw date and draw number, avoiding a misleading combination of four-digit and six-digit fields.",
-        "reading": "Use the heading above each card before reading a number. Spaces inside 1+3D values are part of the displayed format; they do not turn that field into an ordinary four-digit result.",
-        "verification": "To verify a Da Ma Cai result, match the draw date, draw number and prize group with the provider's published result. Use the 4D or 1+3D labels to keep each card's numbers in the correct context.",
+        "context": "In Da Ma Cai draw 6129-26 on 6 September 2026, the first prize on the 4D card was 0694. The first entry on the 1+3D card read 720 694.",
+        "coverage": "Both entries end in 694 and share a draw number. The last three digits alone cannot tell you which result to use. Start with the game printed on your ticket.",
+        "reading": "For 4D, search for 0694, including the first zero. For 1+3D, open the dated archive and read both groups together on the 1+3D card.",
+        "verification": "Verify the full entry and its prize category against the published Da Ma Cai result for the same game.",
         "related_href": "/west-malaysia-4d-results/",
         "related_label": "Compare the current West Malaysia provider results",
     },
@@ -118,10 +121,10 @@ REGION_PAGES = (
         "h1": "West Malaysia 4D Results",
         "lead": "Compare the latest completed result data available for Magnum 4D, Sports Toto and Da Ma Cai.",
         "keys": ("magnum", "toto", "damacai"),
-        "scope": "This page groups three commonly searched West Malaysia result references without treating them as one combined draw. Magnum, Sports Toto and Da Ma Cai retain separate draw numbers, schedules and prize groups.",
-        "reading": "Start with the provider heading, then compare the draw date and draw number. The cards can share a calendar date while still describing independent draws. If one provider has not published a newer result, its own date remains the deciding freshness signal.",
+        "scope": "A single date can have three draw numbers. On 6 September 2026, Magnum used 419-26, Sports Toto used 6182-26 and Da Ma Cai used 6129-26. Use the number printed alongside the provider name to find the right card.",
+        "reading": "Compare the dates on the three cards before reading across them. If one date differs, open the archive for the date on your ticket. A missing card means the archive has no result for that provider on that date.",
         "verification": "Verify Magnum, Sports Toto and Da Ma Cai results separately. Match each card's draw date, draw number and prize labels with the relevant provider's published result before relying on the numbers shown here.",
-        "links": (("Magnum 4D details", "/magnum-4d-results/"), ("Sports Toto details", "/sports-toto-4d-results/"), ("Da Ma Cai details", "/da-ma-cai-results/")),
+        "links": (("Compare the three draws from 6 September 2026", "/results/2026-09-06/"), ("Search by four-digit number", "/prize-history/"), ("Find another draw date", "/past-results/"), ("Magnum 4D results", "/magnum-4d-results/"), ("Sports Toto 4D, 5D and 6D results", "/sports-toto-4d-results/"), ("Da Ma Cai 4D and 1+3D results", "/da-ma-cai-results/")),
     },
     {
         "slug": "east-malaysia-4d-results",
@@ -345,6 +348,10 @@ def provider_page(results: dict[str, Any], config: dict[str, Any]) -> str:
     body = result_grid(results, config["keys"], "Latest completed result")
     body += (
         '<section class="content-card"><h2>What this result page covers</h2>'
+        + (f'<h3>{esc(config["question"])}</h3><p>Historical example from the <a href="/results/2026-09-06/">6 September 2026 results</a>. '
+           'For the latest draw, use the cards above or <a href="/">check today’s Malaysia 4D results</a>. '
+           '<a href="/ms/" lang="ms">Keputusan 4D hari ini</a></p>' if "question" in config else "")
+        +
         f'<p>{esc(config["context"])}</p>'
         f'<p>{esc(config["coverage"])}</p>'
         '<h2>How to read and verify the result</h2>'
@@ -635,6 +642,8 @@ def malay_page(results: dict[str, Any]) -> str:
   <div class="results-grid">{cards}</div>
   <h2>Cara membaca keputusan</h2>
   <p>Padankan nama penyedia, tarikh dan nombor cabutan pada tiket dengan kad di atas. Semak keempat-empat digit mengikut urutan asal, termasuk sifar di hadapan. Kemudian semak kategori hadiah pertama, kedua, ketiga, khas dan saguhati.</p>
+  <h2>Cara semak nombor yang bermula dengan sifar</h2>
+  <p>Contohnya, dalam <a href="/results/2026-09-06/">cabutan 6 September 2026</a>, hadiah pertama Magnum 4D ialah 0063 (cabutan 419-26). Untuk menyemak rekod ini, masukkan 0063 dalam <a href="/prize-history/">carian nombor 4D</a> dan pilih Magnum. Jika anda memasukkan 0630, anda akan mencari nombor yang berbeza.</p>
   <h2>Bagaimana jika tarikh cabutan berbeza?</h2>
   <p>Jika kad masih menunjukkan tarikh semalam, keputusan itu hanya untuk cabutan semalam. Walaupun masa kemas kini laman sudah berubah, semak tarikh pada kad penyedia sebelum membandingkan nombor.</p>
   <h2>Cara semak keputusan 4D yang lepas</h2>

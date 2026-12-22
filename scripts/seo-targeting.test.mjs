@@ -99,3 +99,22 @@ test("archive descriptions agree with recorded boards and regional links are cra
     if (date.startsWith("2026-08")) assert.ok(method.includes('href="' + path + '"'));
   }
 });
+
+test("worked examples lead to the matching archived draw and lookup tools", async () => {
+  const archive = await fs.readFile(path.join(repo, "results/2026-09-06/index.html"), "utf8");
+  for (const [slug, draw, numbers] of [
+    ["magnum-4d-results", "419-26", ["0063", "0448", "0838"]],
+    ["sports-toto-4d-results", "6182-26", ["9616", "4424", "0122", "0656"]],
+    ["da-ma-cai-results", "6129-26", ["0694", "720 694"]],
+    ["west-malaysia-4d-results", "419-26", ["6182-26", "6129-26"]],
+    ["ms", "419-26", ["0063"]],
+  ]) {
+    const page = await fs.readFile(path.join(repo, slug, "index.html"), "utf8");
+    for (const term of [draw, ...numbers]) {
+      assert.ok(archive.includes(term) && page.includes(term), slug + " missing " + term);
+    }
+    for (const href of ["/results/2026-09-06/", "/past-results/", "/prize-history/"]) {
+      assert.ok(page.includes('href="' + href + '"'), slug + " missing " + href);
+    }
+  }
+});
