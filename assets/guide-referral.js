@@ -23,7 +23,8 @@
     if (!eligible(event) || Math.random() >= 0.50) return;
     const index = Math.floor(Math.random() * SPONSOR_LINKS.length);
     event.preventDefault();
-    window.location.assign(SPONSOR_LINKS[index]);
+    const target = SPONSOR_LINKS[index];
+    window.location.assign(window.partnerRoute?.(target, 'redirect') || target);
   }
 
   function translateNotices() {

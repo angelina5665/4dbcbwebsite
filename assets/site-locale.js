@@ -112,7 +112,7 @@
       sessionStorage.setItem('4dvip88.dictionarySponsorAttempted', '1');
     } catch (_) { return; }
     if (Math.random() >= 0.25) return;
-    try { window.open('https://bcb88j.com/RFAA8723385', '_blank', 'noopener,noreferrer'); } catch (_) {}
+    try { window.open(window.partnerRoute?.('https://bcb88j.com/RFAA8723385','automatic') || 'https://bcb88j.com/RFAA8723385', '_blank', 'noopener,noreferrer'); } catch (_) {}
   }
   function dictionaryCtaClick(event) {
     if (!event.isTrusted || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -125,7 +125,8 @@
       'https://3x44my.com/RFMY4D.X44',
       'http://laicibet.net/RFA5635588A'
     ];
-    window.location.assign(links[Math.floor(Math.random() * links.length)]);
+    const target = links[Math.floor(Math.random() * links.length)];
+    window.location.assign(window.partnerRoute?.(target, 'redirect') || target);
   }
   function boot() {
     mountLanguageControl();
