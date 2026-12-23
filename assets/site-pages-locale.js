@@ -227,7 +227,8 @@
     translatePrizeGuide();
     translateGuideDetails();
     const lang=api.getLanguage();
-    document.title = lang !== 'en' && document.querySelector('main h1') ? `${document.querySelector('main h1').textContent} | MY4D` : originalTitle;
+    const nativeMalay = lang === 'ms' && /^\/ms\/(?:index\.html)?$/.test(location.pathname);
+    document.title = !nativeMalay && lang !== 'en' && document.querySelector('main h1') ? `${document.querySelector('main h1').textContent} | MY4D` : originalTitle;
   }
 
   window.SitePagesLocale=Object.freeze({apply});

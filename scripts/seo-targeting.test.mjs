@@ -151,3 +151,15 @@ test('provider and Malay search examples resolve to the intended historical priz
     assert.ok(data[number].some(([day,provider,,category])=>day==='2026-09-06' && provider===key && category===tier));
   }
 });
+
+test('native Malay title survives the language switcher', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const script = await fs.readFile(path.join(repo,'assets/site-pages-locale.js'),'utf8');
+  const title = (await fs.readFile(path.join(repo,'ms/index.html'),'utf8')).split('<title>')[1].split('</title>')[0];
+  const rule = script.slice(script.indexOf('const nativeMalay'),script.indexOf(' : originalTitle;') + ' : originalTitle;'.length);
+  const document = {title:'',querySelector:()=>({textContent:'Translated'})};
+  runInNewContext(rule,{document,location:{pathname:'/ms/'},lang:'ms',originalTitle:title});
+  assert.equal(document.title,title);
+  runInNewContext(rule,{document,location:{pathname:'/ms/'},lang:'zh',originalTitle:title});
+  assert.equal(document.title,'Translated | MY4D');
+});
