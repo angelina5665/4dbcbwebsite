@@ -297,13 +297,15 @@ def page_document(
         )
     schema = page_schema(title, description, path, language, crumbs)
     breadcrumb_label = "Jejak halaman" if language == "ms-MY" else "Breadcrumb"
+    locale = ('<script data-site-locale-loader defer src="/assets/site-locale.js?v=20261224b"></script>\n  '
+              if language == "ms-MY" else "")
     document = f"""<!doctype html>
 <html lang="{esc(language)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="stylesheet" href="/assets/theme.css?v=20261003r1">
-  <script src="/assets/theme.js?v=20261223"></script>
+  {locale}<script src="/assets/theme.js?v=20261223"></script>
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canonical(path))}">

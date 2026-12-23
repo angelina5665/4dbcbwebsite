@@ -163,3 +163,12 @@ test('native Malay title survives the language switcher', async () => {
   runInNewContext(rule,{document,location:{pathname:'/ms/'},lang:'zh',originalTitle:title});
   assert.equal(document.title,'Translated | MY4D');
 });
+
+test('Malay and history pages load one current locale script before the theme fallback', async () => {
+  for (const route of ['ms','prize-history']) {
+    const page = await fs.readFile(path.join(repo,route,'index.html'),'utf8');
+    assert.equal(page.split('/assets/site-locale.js').length,2);
+    assert.ok(page.includes('data-site-locale-loader defer src="/assets/site-locale.js?v=20261224b"'));
+    assert.ok(page.indexOf('data-site-locale-loader') < page.indexOf('/assets/theme.js'));
+  }
+});
