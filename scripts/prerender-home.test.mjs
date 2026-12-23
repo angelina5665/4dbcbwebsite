@@ -64,7 +64,7 @@ test("checked-in prerender is synchronized and exposes the result facts", async 
   const websiteSchema = JSON.parse(websiteSchemaMatch[1]);
   const latestProvider = Object.values(results.providers)
     .reduce((latest, provider) => drawTime(provider.drawDate) > drawTime(latest.drawDate) ? provider : latest);
-  assert.match(html, /<title>4D Result Today Malaysia \| MY4D<\/title>/);
+  assert.match(html, /<title>4D Result Today Malaysia \| Magnum, Toto &amp; Da Ma Cai \| MY4D<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]*MY4D[^"]*">/);
   assert.match(html, /<meta property="og:site_name" content="MY4D">/);
   assert.match(html, /<link rel="canonical" href="https:\/\/my4d\.co\/">/);

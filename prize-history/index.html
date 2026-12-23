@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/assets/theme.css?v=20261003r1">
   <script src="/assets/theme.js?v=20261223"></script>
-  <title>Malaysia 4D Number History &amp; Archive Coverage | MY4D</title>
-  <meta name="description" content="Search available Malaysia 4D prize-history records by four-digit code, draw date, operator and standard prize tier. Coverage varies by operator and year.">
+  <title>4D Number History Malaysia | Search by Number or Date | MY4D</title>
+  <meta name="description" content="Look up a four-digit number or draw date for Magnum, Sports Toto, Da Ma Cai and three East Malaysia providers. Filter by prize category and check coverage gaps.">
   <link rel="canonical" href="https://my4d.co/prize-history/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="stylesheet" href="/assets/dictionary.css?v=20260917">
   <link rel="stylesheet" href="/assets/session-sponsor.css">
   <link rel="stylesheet" href="/assets/prize-history.css">
-  <script src="/assets/site-locale.js"></script>
-  <script type="module" src="/assets/prize-history.mjs"></script>
+  <script src="/assets/site-locale.js?v=20261224"></script>
+  <script type="module" src="/assets/prize-history.mjs?v=20261224"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to prize history</a>
@@ -30,7 +30,7 @@
       <form id="history-search" role="search">
         <div class="history-filters">
           <label><span data-i18n="historyNumber">Four-digit number</span><input id="history-number" type="search" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 0063" data-i18n-placeholder="historyNumberPlaceholder" autocomplete="off"></label>
-          <label><span data-i18n="historyDate">Draw date</span><input id="history-date" type="date" min="1985-04-25" max="2026-09-20"></label>
+          <label><span data-i18n="historyDate">Draw date</span><input id="history-date" type="date" min="1985-04-25" max="2026-12-23"></label>
           <label><span data-i18n="historyOperator">Operator</span><select id="history-operator"><option value="all" data-i18n="historyAllOperators">All indexed operators</option><option value="magnum">Magnum 4D</option><option value="toto">Sports Toto 4D</option><option value="damacai">Da Ma Cai 4D</option><option value="sabah88">Sabah 88 4D</option><option value="sandakan">Sandakan STC 4D</option><option value="cashsweep">Sarawak Cash Sweep 4D</option></select></label>
           <label><span data-i18n="historyTier">Prize tier</span><select id="history-tier"><option value="all" data-i18n="historyAllTiers">All standard tiers</option><option value="first" data-i18n="historyFirst">1st prize (standard 4D)</option><option value="second" data-i18n="historySecond">2nd prize</option><option value="third" data-i18n="historyThird">3rd prize</option><option value="special" data-i18n="historySpecial">Special prize</option><option value="consolation" data-i18n="historyConsolation">Consolation prize</option><option value="jackpot" data-i18n="historyJackpot">Jackpot — verified winners only</option></select></label>
         </div>
@@ -40,7 +40,12 @@
     <section class="results-section" aria-labelledby="history-results-title"><div class="results-heading"><h2 id="history-results-title" data-i18n="historyResults">Matched prize records</h2><p id="history-status" role="status" aria-live="polite">Loading retained records…</p></div><div id="history-results" class="history-grid"></div><button id="history-more" class="more-button" type="button" hidden data-i18n="historyMore">Show more records</button></section>
     <section class="source-panel" id="coverage" aria-labelledby="coverage-title">
       <h2 id="coverage-title">Which Malaysia 4D results can I search?</h2>
-      <p>MY4D counts one record per provider and draw date. The archive ends on 20 September 2026. For newer draws, check the <a href="/">latest results</a>.</p>
+      <p>Search through 23 December 2026. For later draws, see the <a href="/">latest Malaysia 4D results</a>.</p>
+      <h3>23 September to 23 December 2026</h3>
+      <p>MY4D saved 240 complete provider cards across 41 draw dates. Each card adds 23 prize entries. Open the source on a match to see the saved draw. Try <a href="/prize-history/#number=7268&amp;operator=damacai">Da Ma Cai 7268</a> and look for 23 December.</p>
+      <p>Six cards are missing from this period. Magnum has gaps on 3 and 25 October and 28 November, Sports Toto on 8 November and 13 December, and Sabah 88 on 25 November. A missing card cannot rule out a match.</p>
+      <h3>Original dataset through 20 September 2026</h3>
+      <p>The counts and CSV below cover the original dataset only. Each record represents one provider on one draw date.</p>
       <ul>
         <li><a href="/magnum-4d-results/">Magnum 4D</a> has 6,817 recorded dates and <a href="/da-ma-cai-results/">Da Ma Cai 4D</a> has 3,646. Every recorded date has all 23 standard prize entries.</li>
         <li><a href="/sports-toto-4d-results/">Sports Toto 4D</a> has 5,672 recorded dates. Of these, 3,130 lack the ten consolation entries. For example, only 98 of the 177 dates in 2011 include consolation numbers.</li>
@@ -50,7 +55,7 @@
       <p><a href="/assets/history/annual-coverage.csv" download>Download annual coverage by provider (CSV)</a> or <a href="/past-results/">browse the four dated result pages</a>.</p>
       <p>To cite this analysis, use <a href="/prize-history/#coverage">MY4D, Malaysia 4D archive coverage</a>, published 21 December 2026. The source and licence details are below.</p>
     </section>
-    <section class="source-panel" aria-labelledby="history-source-title"><h2 id="history-source-title" data-i18n="historySourceTitle">Source, permission and coverage</h2><p data-i18n="historyCoverage">Available records: Magnum 25 April 1985–20 September 2026; Sports Toto 6 May 1992–20 September 2026; Da Ma Cai 1 January 2005–20 September 2026. Sabah 88, Sandakan STC and Cash Sweep currently have only 5–6 September 2026. Sports Toto's older source records omit many consolation prizes. Missing results are not proof that a number never won.</p><p data-i18n-html="historySource">Historical Magnum, Sports Toto and Da Ma Cai data: <a href="https://github.com/deadboy18/malaysia-4d" target="_blank" rel="noopener noreferrer">malaysia-4d public dataset (MIT)</a>, derived from operator sources. Regional records: retained 4DVIP88 files compared with <a href="https://4d4d.co/" target="_blank" rel="noopener noreferrer">4d4d.co</a> on 8 September 2026. These checks are not independent operator certification. <a href="/methodology.html">Read the method.</a></p><p data-i18n="historyLicence">Republishing permission: site owner reports that leadership obtained approval for result information. The source dataset states an MIT licence; no operator endorsement is claimed. Verify important information with the operator.</p><p data-i18n="historyJackpotNotice">Verified Jackpot-winner records are not available in this archive. A standard 4D first prize does not establish a Jackpot win. Check the operators’ official histories:</p><ul class="official-links"><li><a href="https://www.magnum4d.my/results/winning-history" target="_blank" rel="noopener noreferrer">Magnum 4D</a></li><li><a href="https://www.sportstoto.com.my/results_past.asp" target="_blank" rel="noopener noreferrer">Sports Toto 4D</a></li><li><a href="https://www.damacai.com.my/draw-winning-history" target="_blank" rel="noopener noreferrer">Da Ma Cai 4D</a></li></ul></section>
+    <section class="source-panel" aria-labelledby="history-source-title"><h2 id="history-source-title" data-i18n="historySourceTitle">Source, permission and coverage</h2><p data-i18n="historyCoverage">Original dataset: Magnum 25 April 1985–20 September 2026; Sports Toto 6 May 1992–20 September 2026; Da Ma Cai 1 January 2005–20 September 2026. Sabah 88, Sandakan STC and Cash Sweep in this dataset cover only 5–6 September 2026. Sports Toto's older source records omit many consolation prizes. Missing results are not proof that a number never won.</p><p data-i18n-html="historySource">Historical Magnum, Sports Toto and Da Ma Cai data: <a href="https://github.com/deadboy18/malaysia-4d" target="_blank" rel="noopener noreferrer">malaysia-4d public dataset (MIT)</a>, derived from operator sources. Regional records: retained 4DVIP88 files compared with <a href="https://4d4d.co/" target="_blank" rel="noopener noreferrer">4d4d.co</a> on 8 September 2026. These checks are not independent operator certification. <a href="/methodology.html">Read the method.</a></p><p data-i18n="historyLicence">Republishing permission: site owner reports that leadership obtained approval for result information. The source dataset states an MIT licence; no operator endorsement is claimed. Verify important information with the operator.</p><p data-i18n="historyJackpotNotice">Verified Jackpot-winner records are not available in this archive. A standard 4D first prize does not establish a Jackpot win. Check the operators’ official histories:</p><ul class="official-links"><li><a href="https://www.magnum4d.my/results/winning-history" target="_blank" rel="noopener noreferrer">Magnum 4D</a></li><li><a href="https://www.sportstoto.com.my/results_past.asp" target="_blank" rel="noopener noreferrer">Sports Toto 4D</a></li><li><a href="https://www.damacai.com.my/draw-winning-history" target="_blank" rel="noopener noreferrer">Da Ma Cai 4D</a></li></ul></section>
   </main>
   <footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer"><a href="/" data-i18n="results">Results</a><a href="/disclaimer.html" data-i18n="disclaimer">Disclaimer</a><a href="/privacy.html" data-i18n="privacy">Privacy</a></nav><p>© 4D VIP. All rights reserved.</p></div></footer>
 </body>

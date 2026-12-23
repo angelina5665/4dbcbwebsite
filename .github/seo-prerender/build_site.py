@@ -27,10 +27,11 @@ PROVIDER_PAGES = (
     {
         "slug": "magnum-4d-results",
         "question": "How do I check a Magnum 4D number with a leading zero?",
-        "title": "Magnum 4D Results in Malaysia | MY4D",
-        "description": "Check the latest completed Magnum 4D result on MY4D, including draw date, draw number and prize numbers.",
+        "title": "Magnum 4D Results in Malaysia | Draw Number & Prizes | MY4D",
+        "description": "Check the Magnum 4D draw date, draw number and all 23 prize entries. See how to search past Magnum results for a number starting with zero.",
+        "example_number": "0063",
         "h1": "Magnum 4D Results",
-        "lead": "View the latest completed Magnum 4D draw available to this independent reference site, with its draw date and update time.",
+        "lead": "Match the draw number on your Magnum ticket to the card below. If your four digits are missing from the top three, check all ten Special and ten Consolation entries.",
         "keys": ("magnum",),
         "context": "Keep all four digits in the order printed. On 6 September 2026, Magnum draw 419-26 listed 0063 as first prize. Entering 63 drops two digits, while 0630 is a different number.",
         "coverage": "The same draw listed 0448 under Special and 0838 under Consolation. The zero counts in all three groups. Read the heading above the match to identify its category.",
@@ -42,8 +43,9 @@ PROVIDER_PAGES = (
     {
         "slug": "sports-toto-4d-results",
         "question": "Which card shows the Toto 4D result?",
-        "title": "Sports Toto 4D, 5D and 6D Results | MY4D",
-        "description": "Check the latest completed Sports Toto 4D, 5D, 6D and lotto results on MY4D, with draw and update dates.",
+        "title": "Sports Toto 4D Results Malaysia | 5D, 6D & Lotto | MY4D",
+        "description": "Find Sports Toto 4D results by draw number. Check Special and Consolation separately, then use the second card for Toto 5D, 6D and Lotto.",
+        "example_number": "0122",
         "h1": "Sports Toto 4D Results",
         "lead": "For Toto 4D, check the first card for the top three, special and consolation numbers. For 5D, 6D or lotto, use the second card and match the game name.",
         "keys": ("toto", "totoextra"),
@@ -57,8 +59,9 @@ PROVIDER_PAGES = (
     {
         "slug": "da-ma-cai-results",
         "question": "How do Da Ma Cai 4D and 1+3D results differ?",
-        "title": "Da Ma Cai 4D and 1+3D Results | MY4D",
-        "description": "Check the latest completed Da Ma Cai 4D and 1+3D results on MY4D, with draw date and update information.",
+        "title": "Da Ma Cai Results Malaysia | 4D & 1+3D | MY4D",
+        "description": "Compare Da Ma Cai 4D and 1+3D results for the same draw. Check both cards by date and draw number and search earlier four-digit prize records.",
+        "example_number": "0694",
         "h1": "Da Ma Cai 4D Results",
         "lead": "Match the draw number on both cards. For 4D, compare all four digits, including leading zeros. For 1+3D, read the full six-digit entry in its displayed groups.",
         "keys": ("damacai", "damacai13d"),
@@ -349,6 +352,13 @@ def result_grid(results: dict[str, Any], keys: Iterable[str], heading: str) -> s
 
 def provider_page(results: dict[str, Any], config: dict[str, Any]) -> str:
     body = result_grid(results, config["keys"], "Latest completed result")
+    example = config.get("example_number")
+    lookup = ""
+    if example:
+        operator = config["keys"][0]
+        lookup = (f'<p><a href="/prize-history/#number={example}&amp;operator={operator}">'
+                  f'Look up {example} in past 4D results</a>. '
+                  'Choose 6 September 2026 to isolate this example, or clear the number and search again to see other prizes from that draw.</p>')
     body += (
         '<section class="content-card"><h2>What this result page covers</h2>'
         + (f'<h3>{esc(config["question"])}</h3><p>Historical example from the <a href="/results/2026-09-06/">6 September 2026 results</a>. '
@@ -358,7 +368,7 @@ def provider_page(results: dict[str, Any], config: dict[str, Any]) -> str:
         f'<p>{esc(config["context"])}</p>'
         f'<p>{esc(config["coverage"])}</p>'
         '<h2>How to read and verify the result</h2>'
-        f'<p>{esc(config["reading"])}</p>'
+        f'<p>{esc(config["reading"])}</p>{lookup}'
         f'<p>{esc(config["verification"])}</p>'
         '<p>The imported update time records when the data file changed. It does not by itself establish official status, finality or endorsement.</p>'
         '<p>Checking an earlier draw? See the <a href="/past-results/">available draw dates</a>. For a four-digit number, use <a href="/prize-history/">4D number history</a> and check the provider and date of each match.</p>'
@@ -638,15 +648,18 @@ def malay_page(results: dict[str, Any]) -> str:
     body = f"""
 <section class="content-card">
   <h2>Keputusan 4D mengikut penyedia</h2>
-  <p>Jika anda mencari keputusan 4D hari ini, semak tarikh cabutan yang dipaparkan terlebih dahulu. Halaman ini memaparkan keputusan yang tersedia di 4DVIP88, bukan keputusan masa nyata atau jaminan bahawa setiap penyedia mempunyai cabutan pada hari yang sama.</p>
+  <p>Semak tarikh pada kad penyedia sebelum membandingkan nombor tiket. Jika kad masih menunjukkan tarikh lama, keputusan untuk cabutan baharu belum dipaparkan pada kad itu. Masa kemas kini laman boleh berubah apabila penyedia lain mengeluarkan keputusan.</p>
   <p>Untuk cabutan di Sabah, pilih <a href="/sabah-88-4d-results/">Sabah 88</a> atau <a href="/sandakan-stc-4d-results/">Sandakan STC</a> mengikut nama pada tiket. Untuk Sarawak, semak <a href="/special-cash-sweep-results/">Special Cash Sweep</a>.</p>
   <p>Bandingkan <a href="/west-malaysia-4d-results/">keputusan 4D Semenanjung Malaysia</a> atau pilih satu penyedia sahaja: <a href="/magnum-4d-results/">Magnum 4D</a>, <a href="/sports-toto-4d-results/">Sports Toto</a> atau <a href="/da-ma-cai-results/">Da Ma Cai</a>. Untuk Sabah dan Sarawak, lihat <a href="/east-malaysia-4d-results/">keputusan Malaysia Timur</a>.</p>
   <div class="status-box"><p><strong>Tarikh keputusan terkini yang dipaparkan:</strong> {esc(draw_date)}</p><p><strong>Masa kemas kini data:</strong> {esc(updated)}</p></div>
   <div class="results-grid">{cards}</div>
   <h2>Cara membaca keputusan</h2>
   <p>Padankan nama penyedia, tarikh dan nombor cabutan pada tiket dengan kad di atas. Semak keempat-empat digit mengikut urutan asal, termasuk sifar di hadapan. Kemudian semak kategori hadiah pertama, kedua, ketiga, khas dan saguhati.</p>
+  <h2>Kad mana yang perlu saya semak?</h2>
+  <p>Untuk tiket <a href="/sports-toto-4d-results/">Sports Toto 4D</a>, semak kad 4D. Kad 5D, 6D dan Lotto memaparkan permainan lain. Dalam cabutan 6182-26 pada 6 September 2026, <a href="/prize-history/#number=0122&amp;operator=toto">0122 ialah hadiah khas</a> dan 0656 ialah hadiah saguhati.</p>
+  <p>Untuk <a href="/da-ma-cai-results/">Da Ma Cai</a>, semak jenis permainan pada tiket. Dalam cabutan 6129-26 pada tarikh yang sama, hadiah pertama 4D ialah <a href="/prize-history/#number=0694&amp;operator=damacai">0694</a>. Kad 1+3D pula memaparkan 720 694. Semak kedua-dua kumpulan digit untuk 1+3D.</p>
   <h2>Cara semak nombor yang bermula dengan sifar</h2>
-  <p>Contohnya, dalam <a href="/results/2026-09-06/">cabutan 6 September 2026</a>, hadiah pertama Magnum 4D ialah 0063 (cabutan 419-26). Untuk menyemak rekod ini, masukkan 0063 dalam <a href="/prize-history/">carian nombor 4D</a> dan pilih Magnum. Jika anda memasukkan 0630, anda akan mencari nombor yang berbeza.</p>
+  <p>Contohnya, dalam <a href="/results/2026-09-06/">cabutan 6 September 2026</a>, hadiah pertama Magnum 4D ialah 0063 (cabutan 419-26). Untuk menyemak rekod ini, buka <a href="/prize-history/#number=0063&amp;operator=magnum">carian Magnum 0063</a> atau pilih tarikh dalam <a href="/prize-history/">carian nombor 4D</a>. Jika anda memasukkan 0630, anda akan mencari nombor yang berbeza.</p>
   <h2>Bagaimana jika tarikh cabutan berbeza?</h2>
   <p>Jika kad masih menunjukkan tarikh semalam, keputusan itu hanya untuk cabutan semalam. Walaupun masa kemas kini laman sudah berubah, semak tarikh pada kad penyedia sebelum membandingkan nombor.</p>
   <h2>Cara semak keputusan 4D yang lepas</h2>
@@ -660,8 +673,8 @@ def malay_page(results: dict[str, Any]) -> str:
   <p class="language-switch"><a href="/" hreflang="en-MY">Lihat halaman ini dalam bahasa Inggeris</a></p>
 </section>"""
     return page_document(
-        title="Keputusan 4D Hari Ini Malaysia | MY4D",
-        description="Semak keputusan 4D hari ini di Malaysia untuk Magnum, Sports Toto dan Da Ma Cai. Padankan nombor cabutan, tarikh, hadiah utama, khas dan saguhati.",
+        title="Keputusan 4D Hari Ini Malaysia | Magnum, Toto dan Da Ma Cai | MY4D",
+        description="Semak keputusan 4D hari ini mengikut tarikh dan nombor cabutan. Cari hadiah pertama, kedua, ketiga, khas dan saguhati atau semak nombor 4D lama.",
         path="/ms/", h1="Keputusan 4D Hari Ini Malaysia",
         lead="Semak keputusan 4D hari ini bagi penyedia utama di Malaysia, bersama tarikh cabutan dan masa kemas kini.",
         body=body, current="ms", language="ms-MY", hreflang=True,
@@ -732,7 +745,7 @@ def build(
         ("/methodology.html", "2026-12-21"),
         ("/affiliate-disclosure.html", "2026-08-24"),
         ("/dictionary.html", "2026-09-17"),
-        ("/prize-history/", "2026-12-21"),
+        ("/prize-history/", "2026-12-24"),
     ]
     generated_paths = [(f'/{config["slug"]}/', content_modified_iso) for config in PROVIDER_PAGES + REGION_PAGES]
     generated_paths.extend([("/past-results/", content_modified_iso), ("/4d-prize-guide/", "2026-08-24"), ("/ms/", content_modified_iso)])

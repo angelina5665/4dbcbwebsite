@@ -29,13 +29,41 @@ function unpack(tuple,coverage) {
   const archiveUrl=['2026-09-05','2026-09-06'].includes(date) ? `/results/${date}/` : null;
   return {number,date,operator,drawNo:/^\d+$/.test(drawNo)?`${drawNo}/${date.slice(2,4)}`:drawNo,tier,archiveUrl,sourceUrl:coverage[operator]?.sourceUrl};
 }
+export function retainedRows(draws) {
+  return draws.flatMap(([date,operator,drawNo,numbers,sha]) =>
+    numbers.map((number,i) => ({
+      number,date,operator,drawNo,
+      tier: i < 3 ? ['first','second','third'][i] : i < 13 ? 'special' : 'consolation',
+      sourceUrl: 'https://github.com/angelina5665/4dbcbwebsite/blob/' + sha + '/results.json'
+    }))
+  );
+}
+
+export function historyLink(hash) {
+  const params = new URLSearchParams(hash.slice(1));
+  const number = params.get('number'), operator = params.get('operator');
+  if (!Object.hasOwn(operators,operator) || !/^[0-9]{4}$/.test(number || '')) return null;
+  return {number,operator};
+}
+
 function start() {
   const form=document.getElementById('history-search'); if(!form) return;
   const number=document.getElementById('history-number'),date=document.getElementById('history-date'),operator=document.getElementById('history-operator'),tier=document.getElementById('history-tier');
   const results=document.getElementById('history-results'),status=document.getElementById('history-status'),more=document.getElementById('history-more');
   let coverage=null,matches=[],shown=0,recent=false,request=0;
   const cache=new Map();
-  async function load(url){if(!cache.has(url)) cache.set(url,fetch(url,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}));return cache.get(url);}
+  async function load(url) {
+    if (!cache.has(url)) {
+      cache.set(url, fetch(url,{credentials:'same-origin'}).then(response=>{
+        if (!response.ok) throw new Error('HTTP '+response.status);
+        return response.json();
+      }).catch(error=>{
+        cache.delete(url);
+        throw error;
+      }));
+    }
+    return cache.get(url);
+  }
   function card(record) {
     const company=operators[record.operator];
     const article=el('article','history-card');
@@ -65,12 +93,26 @@ function start() {
       if(criteria.number){const bucket=await load(`${INDEX_BASE}/by-prefix/${criteria.number.slice(0,2)}.json`);tuples=(bucket[criteria.number]||[]).map(([day,key,drawNo,prizeTier])=>[criteria.number,day,key,drawNo,prizeTier]);}
       else {const year=criteria.date.slice(0,4)||coverage.latestYear;tuples=await load(`${INDEX_BASE}/by-year/${year}.json`);}
       if(current!==request)return;
-      const normalized=tuples.map(item=>unpack(item,coverage.operators));
+      const extra = !criteria.date || criteria.date > '2026-09-20'
+        ? retainedRows(await load(INDEX_BASE + '/retained-2026.json')) : [];
+      if(current!==request)return;
+      const normalized=extra.concat(tuples.map(item=>unpack(item,coverage.operators)));
       matches=filterHistoricalRecords(normalized,criteria).records;
       if(!matches.length){status.textContent=t('historyNoMatch');return;}
       showNext();
     } catch (_) {if(current===request)status.textContent=t('historyLoadError');}
   }
+  function applyExample() {
+    const link = historyLink(location.hash);
+    if (!link) return;
+    number.value = link.number;
+    operator.value = link.operator;
+    date.value = '';
+    tier.value = 'all';
+    search();
+  }
+  window.addEventListener('hashchange',applyExample);
+  applyExample();
   form.addEventListener('submit',e=>{e.preventDefault();search();});
   form.addEventListener('reset',e=>{e.preventDefault();number.value='';date.value='';operator.value='all';tier.value='all';search();});
   [date,operator,tier].forEach(input=>input.addEventListener('change',search));

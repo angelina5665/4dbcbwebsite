@@ -8,7 +8,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 test("homepage targets current Malaysia result intent with useful internal links", async () => {
   const html = await fs.readFile(path.join(repo, "index.html"), "utf8");
-  assert.match(html, /<title>4D Result Today Malaysia \| MY4D<\/title>/);
+  assert.match(html, /<title>4D Result Today Malaysia \| Magnum, Toto &amp; Da Ma Cai \| MY4D<\/title>/);
   assert.match(html, /<h1><a href="\/">4D RESULT TODAY MALAYSIA<\/a><\/h1>/);
   assert.match(html, /MY4D at my4d\.co/);
   for (const href of [
@@ -25,7 +25,7 @@ test("homepage targets current Malaysia result intent with useful internal links
 
 test("Malay result page targets hari ini with provider links", async () => {
   const html = await fs.readFile(path.join(repo, "ms", "index.html"), "utf8");
-  assert.match(html, /<title>Keputusan 4D Hari Ini Malaysia \| MY4D<\/title>/);
+  assert.match(html, /<title>Keputusan 4D Hari Ini Malaysia \| Magnum, Toto dan Da Ma Cai \| MY4D<\/title>/);
   assert.match(html, /<h1>Keputusan 4D Hari Ini Malaysia<\/h1>/);
   for (const href of ["/magnum-4d-results/", "/sports-toto-4d-results/", "/da-ma-cai-results/", "/east-malaysia-4d-results/"]) {
     assert.match(html, new RegExp(`href="${href}"`));
@@ -134,5 +134,20 @@ test("East Malaysia examples link to the archived cards that support them", asyn
     assert.ok(page.includes('href="/results/2026-09-06/"'));
     assert.ok(region.includes(draw) && region.includes(first));
     for (const term of [draw, ...values]) assert.ok(card?.includes(term) && page.includes(term), slug + " missing " + term);
+  }
+});
+
+test('provider and Malay search examples resolve to the intended historical prize', async () => {
+  for (const [slug,key,number,tier] of [
+    ['magnum-4d-results','magnum','0063','first'],
+    ['sports-toto-4d-results','toto','0122','special'],
+    ['da-ma-cai-results','damacai','0694','first']
+  ]) {
+    for (const route of [slug,'ms']) {
+      const html = await fs.readFile(path.join(repo,route,'index.html'),'utf8');
+      assert.ok(html.includes('/prize-history/#number='+number+'&amp;operator='+key));
+    }
+    const data = JSON.parse(await fs.readFile(path.join(repo,'assets/history/by-prefix',number.slice(0,2)+'.json'),'utf8'));
+    assert.ok(data[number].some(([day,provider,,category])=>day==='2026-09-06' && provider===key && category===tier));
   }
 });
