@@ -74,7 +74,7 @@ test('both page surfaces disclose and mark the 50% referral behavior', () => {
     const html = readFileSync(new URL(path, import.meta.url), 'utf8');
     assert.equal((html.match(/data-guide-referral(?=\s|>)/g) ?? []).length, 2);
     assert.match(html, /data-guide-referral-notice/);
-    assert.match(html, /guide-referral\.js\?v=20261021r1/);
+    assert.match(html, /guide-referral\.js\?v=20261223/);
   }
 });
 

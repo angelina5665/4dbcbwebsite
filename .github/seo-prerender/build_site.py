@@ -297,7 +297,7 @@ def page_document(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="stylesheet" href="/assets/theme.css?v=20261003r1">
-  <script src="/assets/theme.js?v=20261003r1"></script>
+  <script src="/assets/theme.js?v=20261223"></script>
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canonical(path))}">
