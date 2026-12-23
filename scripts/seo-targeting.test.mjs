@@ -118,3 +118,21 @@ test("worked examples lead to the matching archived draw and lookup tools", asyn
     }
   }
 });
+
+test("East Malaysia examples link to the archived cards that support them", async () => {
+  const read = slug => fs.readFile(path.join(repo, slug, "index.html"), "utf8");
+  const archive = await read("results/2026-09-06");
+  const region = await read("east-malaysia-4d-results");
+  assert.ok(region.includes('href="/results/2026-09-06/"'));
+  for (const [slug, draw, first, ...values] of [
+    ["sabah-88-4d-results", "4248-26", "7864", "859"],
+    ["sandakan-stc-4d-results", "113-26", "9208", "0113"],
+    ["special-cash-sweep-results", "5341-26", "9125", "9285", "3319"],
+  ]) {
+    const page = await read(slug);
+    const card = archive.split('<h3 class="provider-title">').find(part => part.includes('href="/' + slug + '/"'));
+    assert.ok(page.includes('href="/results/2026-09-06/"'));
+    assert.ok(region.includes(draw) && region.includes(first));
+    for (const term of [draw, ...values]) assert.ok(card?.includes(term) && page.includes(term), slug + " missing " + term);
+  }
+});
