@@ -543,7 +543,7 @@ def past_results_page(dates: list[str]) -> str:
         '<section class="content-card"><h2>Available completed draw archives</h2>'
         f'<ul class="archive-list">{links}</ul>'
         '<p>Looking for a specific number? Use the <a href="/prize-history/">4D number history search</a> to check more dates. Review <a href="/prize-history/#coverage">coverage by year</a> first, especially for older Sports Toto consolation numbers.</p>'
-        '<h2>What a dated archive contains</h2>'
+        '<h2>What if the draw date is missing?</h2><p>The list above covers selected full draw boards. The <a href="/prize-history/">number search</a> covers more dates. Choose the provider first, then enter the four digits. Check the date and category on each match against your ticket. For the latest draw, use the <a href="/">Malaysia 4D results page</a> or <a href="/ms/" lang="ms">keputusan 4D hari ini</a>.</p><h2>What a dated archive contains</h2>'
         '<p>Each archive URL represents one completed draw date and includes only provider records carrying that same date. Providers can follow different schedules, so an older provider record is not relabelled to make a date page look more complete.</p>'
         '<p>The page preserves the provider name, its draw date, available draw number and the result categories stored in the verified result record. The date in the URL describes the draw; the separate update timestamp records when the retained website file changed.</p>'
         '<h2>How to use the history carefully</h2>'
@@ -586,6 +586,9 @@ def prize_guide_page() -> str:
     <li>Keep the number with its first, second, third, special or consolation label.</li>
     <li>Verify prize value, eligibility and claim details with the relevant provider.</li>
   </ol>
+  <h2>How to tell Special from Consolation in a 4D result</h2>
+  <p>In <a href="/results/2026-09-06/">Sports Toto draw 6182-26 on 6 September 2026</a>, <a href="/prize-history/#number=0122&amp;operator=toto">0122</a> appears under Special and <a href="/prize-history/#number=0656&amp;operator=toto">0656</a> under Consolation. Both begin with zero. Keep all four digits and read the heading above the matching number.</p>
+  <p>For a different draw, open <a href="/">today&#39;s Malaysia 4D results</a> or <a href="/past-results/">choose an earlier draw date</a>. For Malay category names, see <a href="/ms/" lang="ms">cara membaca keputusan 4D</a>.</p>
   <h2>Choose a provider result</h2>
   <ul class="page-links"><li><a href="/magnum-4d-results/">Magnum 4D results</a></li><li><a href="/sports-toto-4d-results/">Sports Toto results</a></li><li><a href="/da-ma-cai-results/">Da Ma Cai results</a></li></ul>
   <p><a href="/methodology.html">Read how source, freshness and correction checks are handled.</a></p>
