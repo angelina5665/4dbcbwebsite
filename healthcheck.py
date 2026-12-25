@@ -21,6 +21,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from results_http import fresh_request
+from theme_health import theme_problems
 
 RELAY = "https://livefeed.angelina-bcb88.workers.dev/"
 SOURCE = "https://www.4dmoon.com/feedwest.json"
@@ -110,8 +111,6 @@ try:
         "raw prerendered result cards": "outerbox",
         "MY4D canonical": '<link rel="canonical" href="https://my4d.co/">',
         "English/Malay hreflang": 'hreflang="ms-MY" href="https://my4d.co/ms/"',
-        "theme stylesheet": '/assets/theme.css?v=20261003r1',
-        "theme script": '/assets/theme.js?v=20261003r1',
         "dictionary CTA": "data-dictionary-cta",
         "sponsor disclosure": "dictionary-cta-note",
     }
@@ -123,7 +122,10 @@ try:
     # compare with the banners saved in the repo, so adding or removing a banner on purpose
     # never raises a false alarm, but a page overwritten with an old copy still does
     saved = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
-    expected = set(re.findall(r'<a class="ts-slide"[^>]*href="([^"]+)"', open(saved, encoding="utf-8").read()))
+    with open(saved, encoding="utf-8") as source:
+        saved_html = source.read()
+    problems.extend(theme_problems(saved_html, html))
+    expected = set(re.findall(r'<a class="ts-slide"[^>]*href="([^"]+)"', saved_html))
     live = set(re.findall(r'<a class="ts-slide"[^>]*href="([^"]+)"', html))
     if expected != live:
         problems.append("%s banner slides differ from the saved site (missing: %s; unexpected: %s)"
