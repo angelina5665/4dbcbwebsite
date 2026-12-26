@@ -36,7 +36,7 @@ test("Malay result page targets hari ini with provider links", async () => {
 test("brand identity and freshness distinctions are explicit", async () => {
   const about = await fs.readFile(path.join(repo, "about.html"), "utf8");
   const methodology = await fs.readFile(path.join(repo, "methodology.html"), "utf8");
-  assert.match(about, /MY4D.*my4d\.co.*4DVIP88/s);
+  assert.match(about, /About MY4D.*my4d\.co/s);
   assert.match(methodology, /Draw schedules and result update times/);
   assert.match(methodology, /provider's own draw date/);
   assert.match(methodology, /does not invent or label an upstream release timestamp/);
@@ -170,5 +170,19 @@ test('Malay and history pages load one current locale script before the theme fa
     assert.equal(page.split('/assets/site-locale.js').length,2);
     assert.ok(page.includes('data-site-locale-loader defer src="/assets/site-locale.js?v=20261224b"'));
     assert.ok(page.indexOf('data-site-locale-loader') < page.indexOf('/assets/theme.js'));
+  }
+});
+
+test("public pages and translations use current MY4D branding", async () => {
+  const sitemap = await fs.readFile(path.join(repo, "sitemap.xml"), "utf8");
+  const files = ["404.html", "assets/site-locale.js", "assets/site-pages-locale.js"];
+  for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const page = new URL(url).pathname.slice(1);
+    files.push(page === "" || page.endsWith("/") ? page + "index.html" : page);
+  }
+  assert.ok(files.includes("4d-prize-guide/index.html"));
+  for (const file of files) {
+    const source = await fs.readFile(path.join(repo, file), "utf8");
+    assert.doesNotMatch(source, /4d\s*vip(?:\s*88)?(?![.\w])/i, file);
   }
 });

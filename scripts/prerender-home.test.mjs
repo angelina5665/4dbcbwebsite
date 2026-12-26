@@ -74,7 +74,7 @@ test("checked-in prerender is synchronized and exposes the result facts", async 
   assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/my4d\.co\/">/);
   assert.equal((html.match(/<link rel="alternate" hreflang=/g) || []).length, 3);
   assert.equal(websiteSchema.name, "MY4D");
-  assert.deepEqual(websiteSchema.alternateName, ["4DVIP88", "4D VIP", "4D VIP 88"]);
+  assert.equal(websiteSchema.alternateName, undefined);
   assert.equal(websiteSchema.url, "https://my4d.co/");
   assert.match(html, /href="\/assets\/theme\.css\?v=20261003r1"/);
   assert.match(html, /src="\/assets\/theme\.js\?v=20261223"/);

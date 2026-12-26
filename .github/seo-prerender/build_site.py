@@ -98,7 +98,7 @@ PROVIDER_PAGES = (
         "context": "Special Cash Sweep is the name of the Sarawak draw. In draw 5341-26, 9125 was first prize, 9285 appeared under Special and 3319 appeared under Consolation. Check the heading above your number.",
         "coverage": "The Special Cash Sweep card presents one draw's first, second and third prizes followed by special and consolation groups. The displayed draw number belongs to that provider result and is not shared with the other Sarawak or Sabah cards.",
         "reading": "Use the provider name, draw date and draw number together when checking a result. Similar four-digit numbers can appear in different categories or draws, so the category heading is part of the factual result.",
-        "verification": "This provider currently comes from one automated aggregation feed. 4DVIP88 does not treat the import timestamp as independent proof, so verify important numbers and the draw date with the relevant provider before relying on this reference page.",
+        "verification": "This provider currently comes from one automated aggregation feed. MY4D does not treat the import timestamp as independent proof, so verify important numbers and the draw date with the relevant provider before relying on this reference page.",
         "related_href": "/east-malaysia-4d-results/",
         "related_label": "Compare the current East Malaysia provider results",
     },
@@ -230,7 +230,7 @@ def footer(language: str = "en-MY") -> str:
     <a href="/privacy.html">Privasi</a><a href="/disclaimer.html">Penafian</a>
     <a href="/affiliate-disclosure.html">Pendedahan Afiliasi</a><a href="/sitemap.xml">Peta Laman</a>
   </nav>
-  <p class="footer-note">4DVIP88 ialah laman maklumat bebas. Laman ini tidak menerima pertaruhan atau mewakili penyedia keputusan yang dinamakan pada halaman ini. Sahkan nombor penting dengan penyedia berkaitan.</p>
+  <p class="footer-note">MY4D ialah laman maklumat bebas. Laman ini tidak menerima pertaruhan atau mewakili penyedia keputusan yang dinamakan pada halaman ini. Sahkan nombor penting dengan penyedia berkaitan.</p>
 </div></footer>"""
     return """
 <footer class="site-footer"><div class="footer-inner">
@@ -241,7 +241,7 @@ def footer(language: str = "en-MY") -> str:
     <a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a>
     <a href="/affiliate-disclosure.html">Affiliate Disclosure</a><a href="/sitemap.xml">Sitemap</a>
   </nav>
-  <p class="footer-note">4DVIP88 is an independent information website. It does not accept wagers or represent the result providers named on these pages. Verify important numbers with the relevant provider.</p>
+  <p class="footer-note">MY4D is an independent information website. It does not accept wagers or represent the result providers named on these pages. Verify important numbers with the relevant provider.</p>
 </div></footer>"""
 
 
@@ -314,7 +314,7 @@ def page_document(
   <script type="application/ld+json">{schema}</script>
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><a class="site-brand" href="/">4DVIP88</a><nav class="primary-nav" aria-label="{'Navigasi utama' if language == 'ms-MY' else 'Primary'}">{nav(current, language)}</nav></div></header>
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="/">MY4D</a><nav class="primary-nav" aria-label="{'Navigasi utama' if language == 'ms-MY' else 'Primary'}">{nav(current, language)}</nav></div></header>
 <main class="page-shell">
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="{breadcrumb_label}">{breadcrumb_html}</nav>
@@ -422,7 +422,7 @@ def archive_page(results: dict[str, Any], iso_date: str, *, provider_keys: Itera
         '<p><a href="/past-results/">Browse available past results.</a></p></section>'
     )
     return page_document(
-        title=f"Malaysia 4D Results for {display_date} | 4DVIP88",
+        title=f"Malaysia 4D Results for {display_date} | MY4D",
         description=f"Recorded Malaysia 4D results for {display_date}, including provider draw dates, numbers and source-status guidance.",
         path=path, h1=f"Malaysia 4D Results: {display_date}",
         lead="An archive containing only provider results recorded with this draw date.",
@@ -576,7 +576,7 @@ def prize_guide_page() -> str:
     </tbody>
   </table>
   <h2>Why fixed prize amounts are not listed here</h2>
-  <p>Prize value, eligibility and claim rules can depend on the provider, product, ticket type, stake, draw and current terms. Those rules can change independently of the result number. 4DVIP88 therefore does not infer a payout from a number, promise that a ticket wins, or present an imported jackpot figure as claim advice.</p>
+  <p>Prize value, eligibility and claim rules can depend on the provider, product, ticket type, stake, draw and current terms. Those rules can change independently of the result number. MY4D therefore does not infer a payout from a number, promise that a ticket wins, or present an imported jackpot figure as claim advice.</p>
   <p>For a monetary value or claim decision, use the relevant provider's current rules and the information printed on the ticket. The result pages are an independent factual reference, not a substitute for provider confirmation.</p>
   <h2>A careful checking sequence</h2>
   <ol>
@@ -594,7 +594,7 @@ def prize_guide_page() -> str:
   <p><a href="/methodology.html">Read how source, freshness and correction checks are handled.</a></p>
 </section>"""
     return page_document(
-        title="Malaysia 4D Prize Guide | Result Labels Explained | 4DVIP88",
+        title="Malaysia 4D Prize Guide | Result Labels Explained | MY4D",
         description="Understand common Malaysia 4D prize and result-table labels without unsupported payout or winning claims.",
         path="/4d-prize-guide/", h1="Malaysia 4D Prize Guide",
         lead="A factual guide to common labels used in 4D result tables.",
@@ -673,7 +673,7 @@ def malay_page(results: dict[str, Any]) -> str:
   <h2>Apakah perbezaan antara hadiah khas dan saguhati?</h2>
   <p>Hadiah khas dilabel sebagai “Special” dalam bahasa Inggeris dan hadiah saguhati sebagai “Consolation”. Jika nombor anda tiada dalam tiga hadiah utama, semak kedua-dua senarai pada kad yang sama.</p>
   <h2>Sumber dan pengesahan</h2>
-  <p>4DVIP88 ialah laman maklumat bebas dan tidak mewakili penyedia keputusan yang dinamakan pada halaman ini. Keputusan bagi beberapa penyedia utama disemak silang menggunakan dua suapan data agregat, manakala keputusan bagi penyedia lain diperoleh daripada satu suapan automatik. Untuk pengesahan, bandingkan nombor dan tarikh cabutan dengan keputusan yang diterbitkan oleh penyedia berkaitan.</p>
+  <p>MY4D ialah laman maklumat bebas dan tidak mewakili penyedia keputusan yang dinamakan pada halaman ini. Keputusan bagi beberapa penyedia utama disemak silang menggunakan dua suapan data agregat, manakala keputusan bagi penyedia lain diperoleh daripada satu suapan automatik. Untuk pengesahan, bandingkan nombor dan tarikh cabutan dengan keputusan yang diterbitkan oleh penyedia berkaitan.</p>
   <p><a href="/methodology.html">Baca kaedah sumber, kesegaran data dan pembetulan.</a></p>
   <p class="language-switch"><a href="/" hreflang="en-MY">Lihat halaman ini dalam bahasa Inggeris</a></p>
 </section>"""

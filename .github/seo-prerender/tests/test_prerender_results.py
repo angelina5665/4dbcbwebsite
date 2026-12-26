@@ -447,7 +447,7 @@ class PolicyAndRenderingTests(unittest.TestCase):
         planned = build_plan(current_results(), current_policy(), mode="staging")
         malay = planned[REPO_ROOT / "ms" / "index.html"]
         self.assertIn("Keputusan 4D Malaysia", malay)
-        self.assertIn("keputusan yang tersedia di 4DVIP88", malay)
+        self.assertIn("MY4D ialah laman maklumat bebas", malay)
         self.assertIn(build_site.malay_draw_date(current_results()["drawDate"], current_results()["drawDay"]), malay)
         self.assertIn(build_site.malay_updated(current_results()["updated"]), malay)
         self.assertIn('aria-label="Navigasi utama"', malay)
