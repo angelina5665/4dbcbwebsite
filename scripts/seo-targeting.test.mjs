@@ -186,3 +186,13 @@ test("public pages and translations use current MY4D branding", async () => {
     assert.doesNotMatch(source, /4d\s*vip(?:\s*88)?(?![.\w])/i, file);
   }
 });
+
+test("homepage gives direct access to cards and keeps checker feedback beside the input", async () => {
+  const html = await fs.readFile(path.join(repo, "index.html"), "utf8");
+  const intro = html.slice(html.indexOf('<section class="seo-summary"'), html.indexOf('<div class="checker">'));
+  for (const href of ["#app", "/prize-history/", "/ms/"]) assert.ok(intro.includes('href="' + href + '"'));
+  assert.match(html, /<main [^>]*id="app"/);
+  assert.equal((html.match(/id="checkmsg"/g) || []).length, 1);
+  assert.match(html, /id="checknum" aria-describedby="checkmsg"[^<]*>[^<]*<button[^<]+<\/button><\/div>\s*<p id="checkmsg"[^>]*role="status"/);
+  assert.ok(html.indexOf('aria-label="4D providers and past draws"') > html.indexOf('</main>'));
+});
