@@ -41,6 +41,18 @@ class SupportingPageTests(unittest.TestCase):
             shutil.copy2(REPO / relative_path, destination)
         return temporary, target
 
+    def test_malay_example_links(self) -> None:
+        malay = (REPO / supporting.MALAY_PATH).read_text(encoding="utf-8")
+        for slug, operator in (("magnum-4d-results", "magnum"), ("sports-toto-4d-results", "toto"),
+                               ("da-ma-cai-results", "damacai")):
+            with self.subTest(slug=slug):
+                page = (REPO / slug / "index.html").read_text(encoding="utf-8")
+                anchor = f"contoh-{operator}"
+                self.assertEqual(page.count(f'href="/ms/#{anchor}"'), 1)
+                self.assertEqual(malay.count(f'id="{anchor}"'), 1)
+                section = malay.split(f'id="{anchor}"')[1].split("</p>")[0]
+                self.assertIn(f"operator={operator}", section)
+
     def test_target_inventory_is_exact(self) -> None:
         self.assertEqual(
             supporting.TARGET_PATHS,

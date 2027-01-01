@@ -30,6 +30,7 @@ PROVIDER_PAGES = (
         "title": "Magnum 4D Results in Malaysia | Draw Number & Prizes | MY4D",
         "description": "Check the Magnum 4D draw date, draw number and all 23 prize entries. See how to search past Magnum results for a number starting with zero.",
         "example_number": "0063",
+        "malay_example": "Cara semak nombor Magnum 4D yang bermula dengan sifar",
         "h1": "Magnum 4D Results",
         "lead": "Match the draw number on your Magnum ticket to the card below. If your four digits are missing from the top three, check all ten Special and ten Consolation entries.",
         "keys": ("magnum",),
@@ -46,6 +47,7 @@ PROVIDER_PAGES = (
         "title": "Sports Toto 4D Results Malaysia | 5D, 6D & Lotto | MY4D",
         "description": "Find Sports Toto 4D results by draw number. Check Special and Consolation separately, then use the second card for Toto 5D, 6D and Lotto.",
         "example_number": "0122",
+        "malay_example": "Cara membezakan kad Toto 4D daripada kad 5D dan 6D",
         "h1": "Sports Toto 4D Results",
         "lead": "For Toto 4D, check the first card for the top three, special and consolation numbers. For 5D, 6D or lotto, use the second card and match the game name.",
         "keys": ("toto", "totoextra"),
@@ -62,6 +64,7 @@ PROVIDER_PAGES = (
         "title": "Da Ma Cai Results Malaysia | 4D & 1+3D | MY4D",
         "description": "Compare Da Ma Cai 4D and 1+3D results for the same draw. Check both cards by date and draw number and search earlier four-digit prize records.",
         "example_number": "0694",
+        "malay_example": "Perbezaan antara keputusan Da Ma Cai 4D dan 1+3D",
         "h1": "Da Ma Cai 4D Results",
         "lead": "Match the draw number on both cards. For 4D, compare all four digits, including leading zeros. For 1+3D, read the full six-digit entry in its displayed groups.",
         "keys": ("damacai", "damacai13d"),
@@ -360,7 +363,8 @@ def provider_page(results: dict[str, Any], config: dict[str, Any]) -> str:
         operator = config["keys"][0]
         lookup = (f'<p><a href="/prize-history/#number={example}&amp;operator={operator}">'
                   f'Look up {example} in past 4D results</a>. '
-                  'Choose 6 September 2026 to isolate this example, or clear the number and search again to see other prizes from that draw.</p>')
+                  'Choose 6 September 2026 to isolate this example, or clear the number and search again to see other prizes from that draw.</p>'
+                  f'<p lang="ms"><a href="/ms/#contoh-{operator}">{esc(config["malay_example"])}</a></p>')
     body += (
         '<section class="content-card"><h2>What this result page covers</h2>'
         + (f'<h3>{esc(config["question"])}</h3><p>Historical example from the <a href="/results/2026-09-06/">6 September 2026 results</a>. '
@@ -661,9 +665,9 @@ def malay_page(results: dict[str, Any]) -> str:
   <h2>Cara membaca keputusan</h2>
   <p>Padankan nama penyedia, tarikh dan nombor cabutan pada tiket dengan kad di atas. Semak keempat-empat digit mengikut urutan asal, termasuk sifar di hadapan. Kemudian semak kategori hadiah pertama, kedua, ketiga, khas dan saguhati.</p>
   <h2>Kad mana yang perlu saya semak?</h2>
-  <p>Untuk tiket <a href="/sports-toto-4d-results/">Sports Toto 4D</a>, semak kad 4D. Kad 5D, 6D dan Lotto memaparkan permainan lain. Dalam cabutan 6182-26 pada 6 September 2026, <a href="/prize-history/#number=0122&amp;operator=toto">0122 ialah hadiah khas</a> dan 0656 ialah hadiah saguhati.</p>
-  <p>Untuk <a href="/da-ma-cai-results/">Da Ma Cai</a>, semak jenis permainan pada tiket. Dalam cabutan 6129-26 pada tarikh yang sama, hadiah pertama 4D ialah <a href="/prize-history/#number=0694&amp;operator=damacai">0694</a>. Kad 1+3D pula memaparkan 720 694. Semak kedua-dua kumpulan digit untuk 1+3D.</p>
-  <h2>Cara semak nombor yang bermula dengan sifar</h2>
+  <p id="contoh-toto">Untuk tiket <a href="/sports-toto-4d-results/">Sports Toto 4D</a>, semak kad 4D. Kad 5D, 6D dan Lotto memaparkan permainan lain. Dalam cabutan 6182-26 pada 6 September 2026, <a href="/prize-history/#number=0122&amp;operator=toto">0122 ialah hadiah khas</a> dan 0656 ialah hadiah saguhati.</p>
+  <p id="contoh-damacai">Untuk <a href="/da-ma-cai-results/">Da Ma Cai</a>, semak jenis permainan pada tiket. Dalam cabutan 6129-26 pada 6 September 2026, hadiah pertama 4D ialah <a href="/prize-history/#number=0694&amp;operator=damacai">0694</a>. Kad 1+3D pula memaparkan 720 694. Semak kedua-dua kumpulan digit untuk 1+3D.</p>
+  <h2 id="contoh-magnum">Cara semak nombor Magnum 4D yang bermula dengan sifar</h2>
   <p>Contohnya, dalam <a href="/results/2026-09-06/">cabutan 6 September 2026</a>, hadiah pertama Magnum 4D ialah 0063 (cabutan 419-26). Untuk menyemak rekod ini, buka <a href="/prize-history/#number=0063&amp;operator=magnum">carian Magnum 0063</a> atau pilih tarikh dalam <a href="/prize-history/">carian nombor 4D</a>. Jika anda memasukkan 0630, anda akan mencari nombor yang berbeza.</p>
   <h2>Bagaimana jika tarikh cabutan berbeza?</h2>
   <p>Jika kad masih menunjukkan tarikh semalam, keputusan itu hanya untuk cabutan semalam. Walaupun masa kemas kini laman sudah berubah, semak tarikh pada kad penyedia sebelum membandingkan nombor.</p>
