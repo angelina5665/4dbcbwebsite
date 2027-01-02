@@ -22,6 +22,14 @@ def digest(path: Path) -> str:
 
 
 class SupportingPageTests(unittest.TestCase):
+    def test_live_draw_pages_prioritize_numbers(self):
+        for config in supporting.site.LIVE_DRAW_PAGES:
+            page = (REPO / config["slug"] / "index.html").read_text(encoding="utf-8")
+            self.assertLess(page.index('class="results-grid"'), page.index('class="status-box"'))
+            self.assertNotIn('<p class="lead">', page)
+            self.assertIn('html[data-theme="dark"] .number-list li{color:#fff;background:#31363e', page)
+            self.assertIn('html[data-theme="dark"] .result-meta{color:#e0e5eb}', page)
+
     def run_generator(self, repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [sys.executable, str(GENERATOR), "--repo", str(repo), *args],

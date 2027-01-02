@@ -304,6 +304,42 @@ def page_schema(title: str, description: str, path: str, language: str, crumbs: 
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
 
+LIVE_DRAW_STYLE = '''<style>
+.page-shell{max-width:760px;margin-top:14px}
+.header-inner{padding:4px 12px;gap:6px}
+.site-header{background:#181818;border-bottom:3px solid #d71920}
+.site-header a{color:#fff}
+.site-header .site-brand{color:#ff6569}
+.primary-nav a:hover{background:#393939;color:#fff}
+.page-hero{padding:0;border:0;background:transparent;box-shadow:none}
+.breadcrumbs,.result-card .provider-title,.page-hero+section>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.breadcrumbs:focus-within{position:static;width:auto;height:auto;clip-path:none}
+h1{font-size:clamp(21px,5vw,32px);margin:0 0 10px}
+.page-hero+section{padding:0;margin:0;border:0;background:transparent}
+.results-grid{grid-template-columns:1fr;margin:0}
+.result-card{padding:12px;border-top:3px solid #d71920}
+.result-meta{font-size:14px;font-weight:600;color:#36414b;line-height:1.4}
+.number-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.number-list li{min-width:0;padding:5px 0;font-size:clamp(16px,4.6vw,22px);font-weight:700;background:#f1f3f6;color:#17191c}
+.number-group strong{font-size:15px}
+.number-group:last-child{margin-bottom:0}
+.top-prizes td{font-size:clamp(22px,6vw,30px);padding:4px}
+.top-prizes th{padding:5px 1px}
+.status-box{margin-top:12px;font-size:14px}
+html[data-theme="dark"] .result-meta{color:#e0e5eb}
+html[data-theme="dark"] .number-list li{color:#fff;background:#31363e;border-color:#656c76}
+html[data-theme="dark"] .status-box{background:#242424;color:#e1e4e8}
+html[data-theme="dark"] .result-card{border-top-color:#ff474e}
+@media(max-width:760px){
+.header-inner{flex-wrap:nowrap;align-items:center;padding:2px 6px}
+.primary-nav{min-width:0;flex-wrap:wrap;white-space:nowrap;gap:0}
+.primary-nav a{font-size:13px;padding:4px 6px;min-height:34px}
+.page-shell{padding:0 10px}
+.result-card{padding:10px}
+}
+</style>'''
+
+
 def page_document(
     *,
     title: str,
@@ -316,6 +352,7 @@ def page_document(
     language: str = "en-MY",
     hreflang: bool = False,
     crumbs: list[tuple[str, str]] | None = None,
+    draw_first: bool = False,
 ) -> str:
     crumbs = crumbs or [("Home", "/"), (h1, path)]
     breadcrumb_html = " &rsaquo; ".join(
@@ -333,6 +370,8 @@ def page_document(
     breadcrumb_label = "Jejak halaman" if language == "ms-MY" else "Breadcrumb"
     locale = ('<script data-site-locale-loader defer src="/assets/site-locale.js?v=20261224b"></script>\n  '
               if language == "ms-MY" else "")
+    intro = "" if draw_first else f'\n    <p class="lead">{esc(lead)}</p>'
+    draw_style = ("\n  " + LIVE_DRAW_STYLE) if draw_first else ""
     document = f"""<!doctype html>
 <html lang="{esc(language)}">
 <head>
@@ -344,7 +383,7 @@ def page_document(
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canonical(path))}">
   {alternates}
-  <link rel="stylesheet" href="/assets/site.css?v=20260824-b23">
+  <link rel="stylesheet" href="/assets/site.css?v=20260824-b23">{draw_style}
   <script type="application/ld+json">{schema}</script>
 </head>
 <body>
@@ -352,8 +391,7 @@ def page_document(
 <main class="page-shell">
   <section class="page-hero">
     <nav class="breadcrumbs" aria-label="{breadcrumb_label}">{breadcrumb_html}</nav>
-    <h1>{esc(h1)}</h1>
-    <p class="lead">{esc(lead)}</p>
+    <h1>{esc(h1)}</h1>{intro}
   </section>
   {body}
 </main>
@@ -376,18 +414,19 @@ def result_status(results: dict[str, Any], keys: Iterable[str]) -> str:
     )
 
 
-def result_grid(results: dict[str, Any], keys: Iterable[str], heading: str) -> str:
+def result_grid(results: dict[str, Any], keys: Iterable[str], heading: str, *, draw_first: bool = False) -> str:
     keys = tuple(keys)
+    status = result_status(results, keys)
     return (
         '<section class="content-card">'
-        f'<h2>{esc(heading)}</h2>{result_status(results, keys)}'
-        f'<div class="results-grid">{pre.render_cards(results, keys)}</div>'
+        f'<h2>{esc(heading)}</h2>{"" if draw_first else status}'
+        f'<div class="results-grid">{pre.render_cards(results, keys)}</div>{status if draw_first else ""}'
         '</section>'
     )
 
 
 def provider_page(results: dict[str, Any], config: dict[str, Any]) -> str:
-    body = result_grid(results, config["keys"], "Latest completed result")
+    body = result_grid(results, config["keys"], "Latest completed result", draw_first=config in LIVE_DRAW_PAGES)
     example = config.get("example_number")
     lookup = ""
     if example:
@@ -418,7 +457,7 @@ def provider_page(results: dict[str, Any], config: dict[str, Any]) -> str:
     current = "magnum" if config["slug"].startswith("magnum") else "toto" if config["slug"].startswith("sports") else "damacai" if config["slug"].startswith("da-ma") else ""
     return page_document(
         title=config["title"], description=config["description"], path=f'/{config["slug"]}/',
-        h1=config["h1"], lead=config["lead"], body=body, current=current,
+        h1=config["h1"], lead=config["lead"], body=body, current=current, draw_first=config in LIVE_DRAW_PAGES,
     )
 
 
