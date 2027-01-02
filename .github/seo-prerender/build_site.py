@@ -122,6 +122,37 @@ PROVIDER_PAGES = (
     },
 )
 
+LIVE_DRAW_PAGES = (
+    {
+        "slug": "grand-dragon-4d-results",
+        "keys": ("gd4d",),
+        "title": "Grand Dragon 4D Results Today | GD4D Malaysia | MY4D",
+        "description": "Check Grand Dragon 4D results by draw date and number. See the top three prizes, Special and Consolation numbers and how to read the GD4D grid.",
+        "h1": "Grand Dragon 4D Results",
+        "lead": "Check the Grand Dragon draw date first. The card below shows the most recent GD4D result available on MY4D.",
+        "context": "Why are there gaps on the Grand Dragon board?",
+        "coverage": "Some GD4D boards leave spaces or dashes in the Special grid. MY4D lists the four-digit entries together and shows the first three prizes separately. Compare the digits and prize category, since a number may appear in a different column here.",
+        "reading": "Keep any initial zero. For example, 0897 has four digits. A search for 897 alone could also match 1897. Check the complete number in Special and Consolation as well as the top row.",
+        "verification": "If two Grand Dragon boards differ, compare their draw dates and draw identifiers before comparing individual numbers. A newer file update can reflect a different provider.",
+        "related_href": "/nine-lotto-4d-results/",
+        "related_label": "Check Nine Lotto 4D results",
+    },
+    {
+        "slug": "nine-lotto-4d-results",
+        "keys": ("nine",),
+        "title": "Nine Lotto 4D Results Today | Draw Number & Prizes | MY4D",
+        "description": "Check Nine Lotto 4D results by draw number and date. Find first, second, third, Special and Consolation numbers and see how MY4D checks each draw.",
+        "h1": "Nine Lotto 4D Results",
+        "lead": "Match the Nine Lotto draw number and year to the card below before checking your four digits.",
+        "context": "What does the slash in a Nine Lotto draw number mean?",
+        "coverage": "In a draw identifier such as 1598/2027, 1598 identifies the draw and 2027 is the year. Neither field identifies a prize. Read the three prize columns first, then scan the Special and Consolation lists separately.",
+        "reading": "Keep all four digits when comparing entries. For example, 0648 and 6048 contain the same digits in different positions and are different results.",
+        "verification": "MY4D compares the public Nine Lotto listings from 4dgm.com and lotto09.com. If they disagree or a list is incomplete, the previous verified draw can remain visible. Use the date on the Nine Lotto card to identify the draw shown.",
+        "related_href": "/grand-dragon-4d-results/",
+        "related_label": "Check Grand Dragon 4D results",
+    },
+)
+
 REGION_PAGES = (
     {
         "slug": "west-malaysia-4d-results",
@@ -371,13 +402,16 @@ def provider_page(results: dict[str, Any], config: dict[str, Any]) -> str:
            'For the latest draw, use the cards above or <a href="/">check today’s Malaysia 4D results</a>. '
            '<a href="/ms/" lang="ms">Keputusan 4D hari ini</a></p>' if "question" in config else "")
         +
-        f'<p>{esc(config["context"])}</p>'
-        f'<p>{esc(config["coverage"])}</p>'
+        (f'<h3>{esc(config["context"])}</h3>' if config in LIVE_DRAW_PAGES else f'<p>{esc(config["context"])}</p>')
+        + f'<p>{esc(config["coverage"])}</p>'
         '<h2>How to read and verify the result</h2>'
         f'<p>{esc(config["reading"])}</p>{lookup}'
         f'<p>{esc(config["verification"])}</p>'
         '<p>The imported update time records when the data file changed. It does not by itself establish official status, finality or endorsement.</p>'
-        '<p>Checking an earlier draw? See the <a href="/past-results/">available draw dates</a>. For a four-digit number, use <a href="/prize-history/">4D number history</a> and check the provider and date of each match.</p>'
+        + ('<p><a href="/">Compare all Malaysia 4D results</a> or read the <a href="/4d-prize-guide/">4D prize guide</a>.</p>'
+           if config in LIVE_DRAW_PAGES else
+           '<p>Checking an earlier draw? See the <a href="/past-results/">available draw dates</a>. For a four-digit number, use <a href="/prize-history/">4D number history</a> and check the provider and date of each match.</p>')
+        +
         f'<p><a href="{esc(config["related_href"])}">{esc(config["related_label"])}</a></p>'
         '<p><a href="/methodology.html">Read the source, freshness and correction methodology.</a></p></section>'
     )
@@ -725,7 +759,10 @@ def build(
     index = replace_marker(index, "RESULTS", "\n" + pre.render_results_fragment(results))
     planned[index_path] = index
 
-    for config in PROVIDER_PAGES:
+    provider_pages = PROVIDER_PAGES + tuple(
+        c for c in LIVE_DRAW_PAGES if c["keys"][0] in results["providers"]
+    )
+    for config in provider_pages:
         planned[REPO_ROOT / config["slug"] / "index.html"] = provider_page(results, config)
     for config in REGION_PAGES:
         planned[REPO_ROOT / config["slug"] / "index.html"] = region_page(results, config)
@@ -756,7 +793,7 @@ def build(
         ("/dictionary.html", "2026-09-17"),
         ("/prize-history/", "2026-12-24"),
     ]
-    generated_paths = [(f'/{config["slug"]}/', content_modified_iso) for config in PROVIDER_PAGES + REGION_PAGES]
+    generated_paths = [(f'/{config["slug"]}/', content_modified_iso) for config in provider_pages + REGION_PAGES]
     generated_paths.extend([("/past-results/", content_modified_iso), ("/4d-prize-guide/", "2026-08-24"), ("/ms/", content_modified_iso)])
     archive_paths = [
         (f"/results/{date}/", archive_lastmod[date])

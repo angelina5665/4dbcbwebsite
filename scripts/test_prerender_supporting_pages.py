@@ -53,6 +53,27 @@ class SupportingPageTests(unittest.TestCase):
                 section = malay.split(f'id="{anchor}"')[1].split("</p>")[0]
                 self.assertIn(f"operator={operator}", section)
 
+    def test_live_draw_pages_follow_their_own_cards(self) -> None:
+        results = json.loads((REPO / "results.json").read_text(encoding="utf-8"))
+        for key, slug, other in (("gd4d", "grand-dragon", "nine-lotto"), ("nine", "nine-lotto", "grand-dragon")):
+            with self.subTest(key=key):
+                path = f"{slug}-4d-results/index.html"
+                html = supporting.render_targets(results)[path]
+                self.assertIn(f'href="https://my4d.co/{slug}-4d-results/"', html)
+                self.assertIn(f'href="/{other}-4d-results/"', html)
+                self.assertNotIn("----", html)
+                self.assertEqual(html.count("<h1>"), 1)
+                provider = results["providers"][key]
+                self.assertIn(f'provider draw shown:</strong> {provider["drawDate"]}', html)
+                self.assertEqual(html.count("<li>"), 20)
+                provider["first"], provider["second"] = provider["second"], provider["first"]
+                updated = supporting.render_targets(results)[path]
+                self.assertNotEqual(html, updated)
+                supporting.require_unchanged_shell(html, updated, path)
+        del results["providers"]["nine"]
+        with self.assertRaises(supporting.SupportingPageError):
+            supporting.render_targets(results)
+
     def test_target_inventory_is_exact(self) -> None:
         self.assertEqual(
             supporting.TARGET_PATHS,
@@ -63,6 +84,8 @@ class SupportingPageTests(unittest.TestCase):
                 "sabah-88-4d-results/index.html",
                 "special-cash-sweep-results/index.html",
                 "sandakan-stc-4d-results/index.html",
+                "grand-dragon-4d-results/index.html",
+                "nine-lotto-4d-results/index.html",
                 "west-malaysia-4d-results/index.html",
                 "east-malaysia-4d-results/index.html",
                 "ms/index.html",

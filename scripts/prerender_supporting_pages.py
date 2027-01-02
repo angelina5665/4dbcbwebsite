@@ -22,7 +22,7 @@ sys.path.insert(0, str(SEO_TOOL_DIR))
 import build_site as site  # noqa: E402
 
 
-PROVIDER_CONFIGS = {config["slug"]: config for config in site.PROVIDER_PAGES}
+PROVIDER_CONFIGS = {config["slug"]: config for config in site.PROVIDER_PAGES + site.LIVE_DRAW_PAGES}
 REGION_CONFIGS = {config["slug"]: config for config in site.REGION_PAGES}
 PROVIDER_PATHS = tuple(f"{slug}/index.html" for slug in PROVIDER_CONFIGS)
 REGION_PATHS = tuple(f"{slug}/index.html" for slug in REGION_CONFIGS)
@@ -130,6 +130,8 @@ def require_unchanged_shell(current: str, generated: str, relative_path: str) ->
 
 def validate_target_results(results: dict[str, Any]) -> None:
     site.pre.validate_results_shape(results)
+    if "nine" not in results["providers"]:
+        raise SupportingPageError("Missing Nine Lotto results")
 
 
 def render_targets(results: dict[str, Any]) -> dict[str, str]:

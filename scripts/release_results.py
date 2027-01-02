@@ -23,6 +23,7 @@ GENERATED = ["results.json", "index.html", "sitemap.xml"] + [
     f"{route}/index.html" for route in (
         "magnum-4d-results", "sports-toto-4d-results", "da-ma-cai-results",
         "sabah-88-4d-results", "special-cash-sweep-results", "sandakan-stc-4d-results",
+        "grand-dragon-4d-results", "nine-lotto-4d-results",
         "west-malaysia-4d-results", "east-malaysia-4d-results", "ms",
     )
 ]

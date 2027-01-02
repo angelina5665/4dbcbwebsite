@@ -104,12 +104,13 @@ test("checked-in prerender is synchronized and exposes the result facts", async 
     ["Sabah88 4D", "/sabah-88-4d-results/"],
     ["Sandakan 4D", "/sandakan-stc-4d-results/"],
     ["Cashsweep 4D", "/special-cash-sweep-results/"],
+    ["Nine Lotto 4D", "/nine-lotto-4d-results/"],
+    ["Grand Dragon 4D", "/grand-dragon-4d-results/"],
   ];
   for (const [name, href] of providerLinks) {
     const anchor = `<a class="providerlink" href="${href}">${name}</a>`;
     assert.equal(rawResults.split(anchor).length - 1, 1, `missing or duplicated provider link ${name}`);
   }
-  assert.doesNotMatch(rawResults, /<a class="providerlink"[^>]*>Grand Dragon 4D<\/a>/);
   assert.doesNotMatch(rawResults, /<a class="providerlink"[^>]*>Singapore 4D<\/a>/);
   for (const provider of Object.values(results.providers)) {
     for (const value of [provider.first, provider.second, provider.third].filter(Boolean)) {
